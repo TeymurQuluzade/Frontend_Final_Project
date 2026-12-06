@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int              @id @default(autoincrement())
+  name            String
+  email           String           @unique
+  password        String
+  role            String           @default("user") // 'user' | 'shop' | 'admin'
+  phone           String?
+  avatar          String?
+  bio             String?
+  cart            Json             @default("[]")
+  wishlist        Json             @default("[]")
+  savedAddresses  Json             @default("[]")
+  savedCards      Json             @default("[]")
+  createdAt       DateTime         @default(now())
+  orders          Order[]
+  reviews         Review[]
+  products        Product[]
+  contactMessages ContactMessage[]
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  price       Float
+  category    String
+  image       String
+  stock       Int      @default(10)
+  ownerId     Int?
+  owner       User?    @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  reviews     Review[]
+}
+
+model Order {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id])
+  items           Json
+  totalAmount     Float
+  status          String   @default("pending")
+  trackingNumber  String?
+  shippingAddress String?
+  shippingCity    String?
+  shippingPhone   String?
+  paymentMethod   String   @default("card")
+  paymentStatus   String   @default("paid")
+  statusHistory   Json?
+  createdAt       DateTime @default(now())
+}
+
+model ContactMessage {
+  id              Int       @id @default(autoincrement())
+  name            String
+  email           String
+  subject         String
+  message         String
+  isRead          Boolean   @default(false)
+  adminReply      String?
+  repliedAt       DateTime?
+  replySeenByUser Boolean   @default(false)
+  userId          Int?
+  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  replies         ChatReply[]
+  createdAt       DateTime  @default(now())
+}
+
+model ChatReply {
+  id             Int            @id @default(autoincrement())
+  messageId      Int
+  contactMessage ContactMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  senderRole     String
+  senderName     String
+  text           String
+  createdAt      DateTime       @default(now())
+}
+
+model Review {
+  id             Int       @id @default(autoincrement())
+  rating         Int
+  comment        String
+  helpfulUserIds Json      @default("[]")
+  ownerReply     String?
+  repliedAt      DateTime?
+  userId         Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  Int
+  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+}
