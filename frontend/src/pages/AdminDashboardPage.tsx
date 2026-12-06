@@ -1160,7 +1160,7 @@ const AdminDashboardPage = () => {
               <ChatBubbles contactMessage={activeChat} />
             </div>
 
-            <div className="space-y-2 border-t border-slate-100 pt-4">
+            <div className="space-y-3.5 border-t border-slate-100 pt-4">
               <Input.TextArea
                 autoSize={{ minRows: 2, maxRows: 5 }}
                 value={chatDraft}
@@ -1168,7 +1168,7 @@ const AdminDashboardPage = () => {
                 onChange={(event) => setChatDraft(event.target.value)}
               />
 
-              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-3.5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <Popconfirm
                   title="Delete entire chat?"
                   description="All messages in this conversation will be permanently removed."
@@ -1176,7 +1176,11 @@ const AdminDashboardPage = () => {
                   okButtonProps={{ danger: true }}
                   onConfirm={() => handleDeleteMessage(activeChat.id)}
                 >
-                  <Button danger icon={<Trash2 size={16} />}>
+                  <Button
+                    danger
+                    icon={<Trash2 size={16} />}
+                    className="min-h-11 w-full sm:w-auto"
+                  >
                     Delete Entire Chat
                   </Button>
                 </Popconfirm>
@@ -1186,6 +1190,7 @@ const AdminDashboardPage = () => {
                   icon={<Send size={16} />}
                   loading={isSendingChat}
                   onClick={handleSendChat}
+                  className="min-h-11 w-full sm:w-auto"
                 >
                   Send
                 </Button>

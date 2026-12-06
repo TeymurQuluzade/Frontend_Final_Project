@@ -229,7 +229,7 @@ const SupportChatThread = ({ contactMessage }: SupportChatThreadProps) => {
         <ChatBubbles contactMessage={contactMessage} />
       </div>
 
-      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
         <Input.TextArea
           autoSize={{ minRows: 1, maxRows: 4 }}
           value={draft}
@@ -242,7 +242,7 @@ const SupportChatThread = ({ contactMessage }: SupportChatThreadProps) => {
           icon={<Send size={16} />}
           loading={isSendingReply}
           onClick={handleSend}
-          className="sm:w-auto"
+          className="min-h-11 w-full sm:w-auto"
         >
           Send
         </Button>
