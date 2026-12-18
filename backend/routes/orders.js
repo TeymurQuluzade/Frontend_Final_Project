@@ -1,6 +1,7 @@
 const express = require('express');
 const { protect, adminOnly, shopOrAdmin, prisma } = require('../middleware/auth');
 const { sanitizeText } = require('../utils/security');
+const { validateAndNormalizePhone } = require('../utils/phone');
 
 const router = express.Router();
 
@@ -165,7 +166,17 @@ router.post('/', protect, async (req, res, next) => {
   const productIds = [...quantities.keys()];
   const cleanShippingAddress = sanitizeText(shippingAddress, 300);
   const cleanShippingCity = sanitizeText(shippingCity, 120);
-  const cleanShippingPhone = sanitizeText(shippingPhone, 40);
+  let cleanShippingPhone = sanitizeText(shippingPhone, 40);
+
+  if (cleanShippingPhone) {
+    const phoneResult = validateAndNormalizePhone(cleanShippingPhone);
+
+    if (!phoneResult.valid) {
+      return res.status(400).json({ message: phoneResult.error });
+    }
+
+    cleanShippingPhone = phoneResult.formatted;
+  }
   const normalizedPromo =
     typeof promoCode === 'string' ? promoCode.trim().toUpperCase() : '';
 

@@ -49,6 +49,10 @@ import {
 import { updateUser } from '../store/slices/authSlice'
 import type { PaymentMethod, SavedAddress, SavedCard } from '../types'
 import { getErrorMessage } from '../utils/getErrorMessage'
+import PhoneInputField, {
+  PHONE_VALIDATION_ERROR,
+  isValidPhoneValue,
+} from '../components/PhoneInputField'
 
 interface CheckoutFormValues {
   fullName: string
@@ -337,6 +341,11 @@ const CartPage = () => {
     if (!user) {
       message.info('Please log in to place an order')
       navigate('/login', { state: { from: '/cart' } })
+      return
+    }
+
+    if (!isValidPhoneValue(values.phone)) {
+      message.error(PHONE_VALIDATION_ERROR)
       return
     }
 
@@ -706,13 +715,9 @@ const CartPage = () => {
                   label="Phone number"
                   rules={[
                     { required: true, message: 'Please enter your phone number' },
-                    {
-                      pattern: /^[+\d][\d\s()-]{6,}$/,
-                      message: 'Please enter a valid phone number',
-                    },
                   ]}
                 >
-                  <Input placeholder="+1 (555) 123-4567" autoComplete="tel" />
+                  <PhoneInputField placeholder="+1 (555) 123-4567" />
                 </Form.Item>
 
                 <Form.Item

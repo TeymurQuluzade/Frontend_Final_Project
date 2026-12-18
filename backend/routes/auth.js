@@ -8,6 +8,7 @@ const {
   isStrongPassword,
   sanitizeUser
 } = require('../utils/security');
+const { validateAndNormalizePhone } = require('../utils/phone');
 
 const router = express.Router();
 
@@ -181,7 +182,17 @@ router.put('/profile', protect, async (req, res, next) => {
   }
 
   if (phone !== undefined) {
-    data.phone = phone === null ? null : sanitizeText(String(phone), 40) || null;
+    if (phone === null || String(phone).trim() === '') {
+      data.phone = null;
+    } else {
+      const phoneResult = validateAndNormalizePhone(phone);
+
+      if (!phoneResult.valid) {
+        return res.status(400).json({ message: phoneResult.error });
+      }
+
+      data.phone = phoneResult.formatted;
+    }
   }
 
   if (avatar !== undefined) {

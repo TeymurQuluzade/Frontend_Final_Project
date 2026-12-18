@@ -1,6 +1,7 @@
 const express = require('express');
 const { protect, prisma } = require('../middleware/auth');
 const { sanitizeText, normalizeWishlist } = require('../utils/security');
+const { validateAndNormalizePhone } = require('../utils/phone');
 
 const router = express.Router();
 
@@ -105,6 +106,14 @@ router.post('/addresses', protect, async (req, res, next) => {
     });
   }
 
+  const phoneResult = validateAndNormalizePhone(clean.phone);
+
+  if (!phoneResult.valid) {
+    return res.status(400).json({ message: phoneResult.error });
+  }
+
+  clean.phone = phoneResult.formatted;
+
   try {
     const stored = await getStoredLists(req.user.id);
     const addresses = asArray(stored.savedAddresses);
@@ -172,7 +181,14 @@ router.put('/addresses/:id', protect, async (req, res, next) => {
       if (!value) {
         return res.status(400).json({ message: 'Phone cannot be empty' });
       }
-      patch.phone = value;
+
+      const phoneResult = validateAndNormalizePhone(value);
+
+      if (!phoneResult.valid) {
+        return res.status(400).json({ message: phoneResult.error });
+      }
+
+      patch.phone = phoneResult.formatted;
     }
 
     if (street !== undefined) {

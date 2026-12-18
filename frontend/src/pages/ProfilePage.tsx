@@ -26,7 +26,6 @@ import {
   Mail,
   MapPin,
   Pencil,
-  Phone,
   Plus,
   ShieldCheck,
   ShoppingCart,
@@ -55,6 +54,10 @@ import { addToCart } from '../store/slices/cartSlice'
 import { logout, updateUser } from '../store/slices/authSlice'
 import type { Product, SavedAddress, SavedCard, UserRole } from '../types'
 import { getErrorMessage } from '../utils/getErrorMessage'
+import PhoneInputField, {
+  PHONE_VALIDATION_ERROR,
+  isValidPhoneValue,
+} from '../components/PhoneInputField'
 
 interface ProfileFormValues {
   name: string
@@ -380,6 +383,11 @@ const ProfilePage = () => {
   }
 
   const handleProfileSubmit = async (values: ProfileFormValues) => {
+    if (values.phone && !isValidPhoneValue(values.phone)) {
+      message.error(PHONE_VALIDATION_ERROR)
+      return
+    }
+
     try {
       const updated = await updateProfile({
         name: values.name,
@@ -439,6 +447,11 @@ const ProfilePage = () => {
   }
 
   const handleAddressSubmit = async (values: AddressFormValues) => {
+    if (!isValidPhoneValue(values.phone)) {
+      message.error(PHONE_VALIDATION_ERROR)
+      return
+    }
+
     const payload = {
       label: values.label,
       fullName: values.fullName,
@@ -621,10 +634,7 @@ const ProfilePage = () => {
           </Form.Item>
 
           <Form.Item name="phone" label="Phone Number">
-            <Input
-              prefix={<Phone size={14} className="text-slate-400" />}
-              placeholder="+1 (555) 123-4567"
-            />
+            <PhoneInputField placeholder="+1 (555) 123-4567" />
           </Form.Item>
 
           <Form.Item
@@ -1420,7 +1430,7 @@ const ProfilePage = () => {
               label="Phone"
               rules={[{ required: true, message: 'Please enter a phone number' }]}
             >
-              <Input placeholder="+1 (555) 123-4567" />
+              <PhoneInputField placeholder="+1 (555) 123-4567" />
             </Form.Item>
 
             <Form.Item
