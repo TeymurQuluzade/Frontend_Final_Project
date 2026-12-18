@@ -258,7 +258,7 @@ const ShopDashboardPage = () => {
             className="h-12 w-12 shrink-0 rounded-lg object-cover"
           />
           <div className="min-w-0">
-            <p className="line-clamp-1 font-medium text-slate-900">
+            <p className="line-clamp-1 font-medium text-[#1c1917]">
               {product.title}
             </p>
             <p className="text-xs text-slate-500">{product.category}</p>
@@ -317,7 +317,7 @@ const ShopDashboardPage = () => {
       key: 'order',
       render: (_, order) => (
         <div>
-          <p className="font-medium text-slate-900">#{order.id}</p>
+          <p className="font-medium text-[#1c1917]">#{order.id}</p>
           <p className="text-xs text-slate-500">{formatDate(order.createdAt)}</p>
         </div>
       ),
@@ -327,7 +327,7 @@ const ShopDashboardPage = () => {
       key: 'customer',
       render: (_, order) => (
         <div>
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-[#1c1917]">
             {order.user?.name || 'Customer'}
           </p>
           <p className="text-xs text-slate-500">{order.user?.email || '—'}</p>
@@ -352,7 +352,7 @@ const ShopDashboardPage = () => {
       dataIndex: 'totalAmount',
       key: 'total',
       render: (total: number) => (
-        <span className="font-semibold text-slate-900">
+        <span className="font-semibold text-[#1c1917]">
           ${total.toFixed(2)}
         </span>
       ),
@@ -389,7 +389,7 @@ const ShopDashboardPage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">My Products</h2>
+          <h2 className="text-lg font-semibold text-[#1c1917]">My Products</h2>
           <p className="mt-1 text-sm text-slate-500">
             Products published under your shop appear here.
           </p>
@@ -433,7 +433,7 @@ const ShopDashboardPage = () => {
   const ordersTab = (
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-4">
-        <h2 className="text-lg font-semibold text-slate-900">Customer Orders</h2>
+        <h2 className="text-lg font-semibold text-[#1c1917]">Customer Orders</h2>
         <p className="mt-1 text-sm text-slate-500">
           Orders containing at least one of your products.
         </p>
@@ -465,7 +465,7 @@ const ShopDashboardPage = () => {
   const reviewsTab = (
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-4">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold text-[#1c1917]">
           Ratings &amp; Reviews
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -499,12 +499,12 @@ const ShopDashboardPage = () => {
                 delay: Math.min(index * 0.05, 0.3),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-2xl border border-slate-200 p-4 transition-shadow hover:shadow-md sm:p-5"
+              className="rounded-2xl border border-[#e7e2da] p-4 transition-shadow hover:shadow-md sm:p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-[#1c1917]">
                       {review.user.name}
                     </p>
                     <Rate
@@ -537,7 +537,7 @@ const ShopDashboardPage = () => {
                   {review.comment}
                 </p>
               ) : (
-                <Tag className="mt-3 !m-0 !border-slate-200 !bg-slate-100 !text-slate-500">
+                <Tag className="mt-3 !m-0 !border-[#e7e2da] !bg-[#f3efe8] !text-slate-500">
                   Star rating only
                 </Tag>
               )}
@@ -562,7 +562,7 @@ const ShopDashboardPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1c1917] sm:text-3xl">
           Shop Dashboard
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -575,7 +575,7 @@ const ShopDashboardPage = () => {
           label="My Products"
           value={myProducts.length}
           icon={Package}
-          iconClassName="bg-indigo-50 text-indigo-600"
+          iconClassName="bg-orange-50 text-orange-600"
         />
         <KpiCard
           label="Customer Orders"
@@ -590,7 +590,7 @@ const ShopDashboardPage = () => {
           prefix="$"
           decimalPlaces={2}
           icon={DollarSign}
-          iconClassName="bg-violet-50 text-violet-600"
+          iconClassName="bg-amber-50 text-amber-600"
           delay={0.14}
         />
         <KpiCard
@@ -695,8 +695,8 @@ const ShopDashboardPage = () => {
       >
         {replyingReview && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
-              <span className="font-semibold text-slate-900">
+            <div className="rounded-xl bg-[#faf8f5] p-3 text-sm text-slate-600">
+              <span className="font-semibold text-[#1c1917]">
                 {replyingReview.user.name}
               </span>{' '}
               wrote: {replyingReview.comment?.trim() || 'Star rating only'}

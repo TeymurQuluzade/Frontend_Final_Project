@@ -13,11 +13,11 @@ createRoot(document.getElementById('root')!).render(
       <ConfigProvider
         theme={{
           token: {
-            colorPrimary: '#4f46e5',
-            colorInfo: '#4f46e5',
+            colorPrimary: '#c2410c',
+            colorInfo: '#c2410c',
             borderRadius: 12,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            colorBgLayout: '#f8fafc',
+            colorBgLayout: '#faf8f5',
             wireframe: false,
           },
         }}

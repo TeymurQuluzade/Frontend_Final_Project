@@ -34,7 +34,7 @@ const roleOptions: {
     description:
       'Browse products, place orders, track deliveries & write reviews.',
     icon: UserIcon,
-    accent: 'bg-indigo-100 text-indigo-600',
+    accent: 'bg-orange-100 text-orange-600',
   },
   {
     value: 'shop',
@@ -42,7 +42,7 @@ const roleOptions: {
     description:
       'List your own products, manage customer orders & reply to reviews.',
     icon: Store,
-    accent: 'bg-violet-100 text-violet-600',
+    accent: 'bg-amber-100 text-amber-600',
   },
 ]
 
@@ -80,12 +80,12 @@ const RegisterPage = () => {
     <div className="mx-auto max-w-6xl py-6 sm:py-10">
       <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
         <div className="order-1 flex lg:order-2">
-          <div className="w-full rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+          <div className="w-full rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-xl shadow-[#1c1917]/5 sm:p-8">
             <div className="mb-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-lg shadow-orange-600/25">
                 <Store size={21} />
               </span>
-              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1c1917] sm:text-3xl">
                 Create an account
               </h1>
               <p className="mt-1.5 text-sm text-slate-500">
@@ -120,10 +120,10 @@ const RegisterPage = () => {
                         type="button"
                         onClick={() => form.setFieldValue('role', option.value)}
                         aria-pressed={isSelected}
-                        className={`flex h-full min-h-[144px] w-full flex-col items-start rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+                        className={`flex h-full min-h-[144px] w-full flex-col items-start rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
                           isSelected
-                            ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-200'
-                            : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                            ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-200'
+                            : 'border-[#e7e2da] bg-[#f3efe8] hover:border-orange-300 hover:bg-[#faf8f5]'
                         }`}
                       >
                         <span
@@ -131,7 +131,7 @@ const RegisterPage = () => {
                         >
                           <Icon size={20} />
                         </span>
-                        <span className="mt-3 text-sm font-semibold text-slate-900">
+                        <span className="mt-3 text-sm font-semibold text-[#1c1917]">
                           {option.title}
                         </span>
                         <span className="mt-1 text-xs leading-5 text-slate-500">
@@ -214,7 +214,7 @@ const RegisterPage = () => {
               </Form.Item>
 
               {isShop && (
-                <p className="mb-4 rounded-xl bg-indigo-50 px-4 py-3 text-xs text-indigo-700">
+                <p className="mb-4 rounded-xl bg-orange-50 px-4 py-3 text-xs text-orange-700">
                   Your shop name will be shown as the seller on every product
                   you publish.
                 </p>
@@ -239,11 +239,11 @@ const RegisterPage = () => {
               Your account type is locked after sign-up for security
             </p>
 
-            <div className="rounded-xl bg-slate-50 px-4 py-3 text-center text-sm text-slate-600">
+            <div className="rounded-xl bg-[#faf8f5] px-4 py-3 text-center text-sm text-slate-600">
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="font-semibold text-indigo-600 hover:text-indigo-700"
+                className="font-semibold text-orange-600 hover:text-orange-700"
               >
                 Sign in
               </Link>

@@ -110,17 +110,17 @@ const AuthBrandPanel = ({ mode }: { mode: AuthMode }) => {
   return (
     <section
       aria-label="ShopEase highlights"
-      className="relative order-2 flex flex-col justify-between overflow-hidden rounded-3xl bg-slate-950 p-6 text-white shadow-xl shadow-slate-950/20 sm:p-8 lg:order-1 lg:min-h-[560px] lg:p-10"
+      className="relative order-2 flex flex-col justify-between overflow-hidden rounded-3xl bg-[#1c1917] p-6 text-white shadow-xl shadow-[#1c1917]/20 sm:p-8 lg:order-1 lg:min-h-[560px] lg:p-10"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(99,102,241,0.4),transparent_55%),radial-gradient(circle_at_85%_90%,rgba(124,58,237,0.35),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(194,65,12,0.4),transparent_55%),radial-gradient(circle_at_85%_90%,rgba(180,83,9,0.35),transparent_50%)]"
       />
       <DotPattern
         width={26}
         height={26}
         cr={1.1}
-        className="text-indigo-200 opacity-20"
+        className="text-orange-200 opacity-20"
       />
 
       <div className="relative">
@@ -129,7 +129,7 @@ const AuthBrandPanel = ({ mode }: { mode: AuthMode }) => {
             <Store size={17} />
           </span>
           <span className="text-sm font-extrabold tracking-tight">ShopEase</span>
-          <span className="ml-auto rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-200">
+          <span className="ml-auto rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-orange-200">
             {content.eyebrow}
           </span>
         </div>
@@ -147,7 +147,7 @@ const AuthBrandPanel = ({ mode }: { mode: AuthMode }) => {
 
             return (
               <li key={highlight.title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300 ring-1 ring-inset ring-indigo-400/25">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-300 ring-1 ring-inset ring-orange-400/25">
                   <Icon size={16} />
                 </span>
                 <div className="min-w-0">
@@ -187,18 +187,18 @@ const AuthBrandPanel = ({ mode }: { mode: AuthMode }) => {
             ? undefined
             : { duration: 7, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="relative mt-7 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-lg shadow-slate-950/30 backdrop-blur-md sm:p-5"
+        className="relative mt-7 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-lg shadow-[#1c1917]/30 backdrop-blur-md sm:p-5"
       >
         <div className="flex items-center gap-0.5 text-amber-300">
           {Array.from({ length: 5 }, (_, index) => (
             <Star key={index} size={13} fill="currentColor" strokeWidth={0} />
           ))}
         </div>
-        <blockquote className="mt-2.5 text-sm leading-6 text-slate-100">
+        <blockquote className="mt-2.5 text-sm leading-6 text-[#f3efe8]">
           &ldquo;{content.testimonial.quote}&rdquo;
         </blockquote>
         <figcaption className="mt-4 flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-[11px] font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-[11px] font-bold text-white">
             {content.testimonial.initials}
           </span>
           <div className="min-w-0">

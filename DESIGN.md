@@ -8,22 +8,22 @@
 
 ## 1. Brand Direction & Aesthetic
 
-**Modern Editorial Commerce.** ShopEase reads like a premium print catalogue rendered on a crisp digital canvas: airy light surfaces, confident deep-obsidian anchors, and restrained indigo→violet accents. Layouts should feel *curated and composed*, never like a template dump of identical gray cards.
+**Modern Editorial Commerce.** ShopEase reads like a premium print catalogue rendered on a warm digital canvas: airy light surfaces, confident deep-warm-charcoal anchors, and restrained terracotta→amber accents. Layouts should feel *curated and composed*, never like a template dump of identical gray cards.
 
 ### Guiding principles
 
 | Principle | Meaning in practice |
 | --- | --- |
-| **Crisp light canvas** | `#f8fafc` page base, `#ffffff` elevated cards, generous whitespace between sections (`py-12`–`py-24`, `gap-6`–`gap-10`). |
-| **Obsidian anchors** | Hero and footer use deep `slate-950`/obsidian-indigo fields with luminous gradient accents, giving the page a strong top/bottom frame. |
+| **Crisp light canvas** | `#faf8f5` page base, `#f3efe8` elevated cards, generous whitespace between sections (`py-12`–`py-24`, `gap-6`–`gap-10`). |
+| **Warm anchors** | Hero and footer use deep `#1c1917` charcoal fields with luminous gradient accents, giving the page a strong top/bottom frame. |
 | **Tactile micro-interactions** | Every interactive element responds — hover lift, shadow growth, `whileTap` scale. No dead, static states. |
-| **High-contrast typography** | Ink is `slate-900` on light surfaces; never low-contrast gray-on-gray body copy. |
+| **High-contrast typography** | Ink is `#1c1917` on light surfaces; never low-contrast gray-on-gray body copy. |
 | **Editorial hierarchy** | One dominant display headline per view, deliberate secondary metadata, tabular alignment for all numbers. |
 
 ### Anti-patterns (never ship these)
 
 - ❌ Flat, unstyled card grids — every `grid` needs elevation, border, rounding, and a hover state.
-- ❌ Low-contrast gray-on-gray text (e.g. `slate-400` body copy on `slate-100`).
+- ❌ Low-contrast gray-on-gray text (e.g. warm-muted body copy on soft stone).
 - ❌ Static, un-animated interactive states — buttons, cards, tabs, and filters must have feedback.
 - ❌ Generic "AI dashboard" look: uniform boxes with no focal hierarchy, no brand color, no rhythm.
 - ❌ Full-width text walls — cap reading measure and use composition (bento, split hero, editorial columns).
@@ -63,16 +63,16 @@ theme={{
 | **Display / hero** | `text-4xl`–`text-6xl`, `font-extrabold`, `tracking-tight` (`-0.02em`) | Tight display tracking, high-contrast ink or white-on-obsidian. |
 | **Section heading** | `text-2xl`–`text-3xl`, `font-bold`, `tracking-tight` | Always paired with a muted subhead / eyebrow meta line. |
 | **Card title** | `text-base`–`text-lg`, `font-semibold` | May clamp to 2 lines (`line-clamp-2`). |
-| **Body copy** | `text-sm`–`text-base`, `font-normal`, `leading-6`/`leading-7` | Secondary ink (`slate-600`) for supporting copy. |
-| **Metadata / captions** | `text-xs`–`text-sm` | `slate-400`/`slate-500`; never used for primary reading text. |
-| **Eyebrow / label** | `text-xs`, `font-semibold`, `uppercase`, `tracking-widest` | Often in indigo/violet accent. |
+| **Body copy** | `text-sm`–`text-base`, `font-normal`, `leading-6`/`leading-7` | Secondary ink (`#6b6056`) for supporting copy. |
+| **Metadata / captions** | `text-xs`–`text-sm` | `#a8a29a`/`#6b6056`; never used for primary reading text. |
+| **Eyebrow / label** | `text-xs`, `font-semibold`, `uppercase`, `tracking-widest` | Often in terracotta/amber accent. |
 
 ### Numeric typesetting
 
 Apply **`tabular-nums`** to every number that aligns or changes — prices, discounts, cart totals, KPI metrics, ratings, order totals, and countdowns.
 
 ```tsx
-<span className="text-2xl font-bold tabular-nums text-slate-900">$1,299.00</span>
+<span className="text-2xl font-bold tabular-nums text-[#1c1917]">$1,299.00</span>
 <span className="text-xs font-medium tabular-nums text-emerald-600">−25%</span>
 ```
 
@@ -95,16 +95,16 @@ Define tokens semantically so components stay consistent. Prefer Tailwind utilit
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--canvas` | `#f8fafc` (slate-50) | Global page background (`bg-slate-50`). |
-| `--surface` | `#ffffff` | Elevated cards, panels, sheets (`bg-white`). |
-| `--surface-muted` | `#f1f5f9` (slate-100) | Inset fields, secondary panels, skeleton fills. |
-| `--obsidian` | `#020617`/`#0b0724` (slate-950 → obsidian-indigo) | Hero and footer anchors. |
-| `--glass` | `rgba(255,255,255,0.90)` + `blur` | Sticky headers (`.glass-nav`, `.glass-card`). |
+| `--canvas` | `#faf8f5` (warm alabaster) | Global page background. |
+| `--surface` | `#f3efe8` (soft stone) | Elevated cards, panels, sheets. |
+| `--surface-muted` | `#efeae1` (warm stone) | Inset fields, secondary panels, skeleton fills. |
+| `--obsidian` | `#1c1917` (deep charcoal) | Hero and footer anchors. |
+| `--glass` | `rgba(250,248,245,0.82)` + `blur` | Sticky headers (`.glass-nav`, `.glass-card`). |
 
-Sticky header treatment: **`bg-white/90 backdrop-blur-md`** with a hairline bottom border and soft shadow on scroll.
+Sticky header treatment: **`bg-[#faf8f5]/85 backdrop-blur-md`** with a hairline bottom border and soft shadow on scroll.
 
 ```tsx
-<header className="sticky top-0 z-50 glass-nav border-b border-slate-200/70">
+<header className="sticky top-0 z-50 glass-nav border-b border-[#e7e2da]/70">
   {/* … */}
 </header>
 ```
@@ -122,51 +122,51 @@ Sticky header treatment: **`bg-white/90 backdrop-blur-md`** with a hairline bott
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--ink` | `#0f172a` (slate-900) | Primary headings and body text. |
-| `--ink-secondary` | `#475569` (slate-600) | Supporting copy, descriptions. |
-| `--ink-muted` | `#94a3b8` (slate-400) | Captions, placeholders, disabled meta. |
-| `--ink-inverse` | `#f8fafc` / `#e2e8f0` | Text on obsidian/hero/footer surfaces. |
+| `--ink` | `#1c1917` (deep charcoal) | Primary headings and body text. |
+| `--ink-secondary` | `#6b6056` (warm charcoal) | Supporting copy, descriptions. |
+| `--ink-muted` | `#a8a29a` (warm stone) | Captions, placeholders, disabled meta. |
+| `--ink-inverse` | `#faf8f5` / `#efeae1` | Text on obsidian/hero/footer surfaces. |
 
 ### Brand & semantic accents
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--brand` | `#4f46e5` (indigo-600) | Primary interactive accent, links, focus, primary buttons. |
-| `--brand-2` | `#7c3aed` (violet-600) | Gradient partner for highlight text/buttons. |
+| `--brand` | `#c2410c` (terracotta) | Primary interactive accent, links, focus, primary buttons. |
+| `--brand-2` | `#b45309` (amber) | Gradient partner for highlight text/buttons. |
 | `--success` | `#10b981` (emerald-500) | Verified, delivered, discount/savings states. |
 | `--warning` | `#f59e0b` (amber-500) | Ratings/stars, low-stock badges. |
 | `--danger` | `#ef4444` (red-500) | Destructive actions, out-of-stock, errors. |
-| `--border` | `#e2e8f0` (slate-200) | 1px hairline borders and dividers. |
+| `--border` | `#e7e2da` (warm alabaster edge) | 1px hairline borders and dividers. |
 
 ### Signature gradient
 
 ```css
 .text-gradient {
-  background: linear-gradient(100deg, #6366f1 0%, #8b5cf6 45%, #d946ef 100%);
+  background: linear-gradient(100deg, #c2410c 0%, #b45309 45%, #f43f5e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 ```
 
-Use the indigo→violet→fuchsia gradient sparingly: brand marks, one hero accent, the scroll-progress bar, and primary CTA hover states — never on body text or large paragraphs.
+Use the terracotta→amber→rose gradient sparingly: brand marks, one hero accent, the scroll-progress bar, and primary CTA hover states — never on body text or large paragraphs.
 
 ### Borders & elevation
 
-- **1px `#e2e8f0` borders** on cards and inputs; hover brightens to `slate-300`/indigo tint.
+- **1px `#e7e2da` borders** on cards and inputs; hover brightens to a warm terracotta/amber tint.
 - **`rounded-2xl`** card geometry (pills and small chips use `rounded-full`; hero panels may use `rounded-3xl`).
-- **Layered hover shadows:** `shadow-sm` at rest → `hover:shadow-xl` on lift, optionally tinted with indigo (`shadow-indigo-500/20`).
+- **Layered hover shadows:** `shadow-sm` at rest → `hover:shadow-xl` on lift, optionally tinted with terracotta (`shadow-[#c2410c]/20`).
 - **Tactile hover lift:** `hover:-translate-y-1` combined with shadow growth via the `.hover-glow`/.hover-glow-sm utilities.
 
 ```tsx
-<article className="rounded-2xl border border-slate-200 bg-white shadow-sm hover-glow hover:shadow-xl transition">
+<article className="rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm hover-glow hover:shadow-xl transition">
   {/* … */}
 </article>
 ```
 
 ### Contrast floor
 
-All ink/background pairings must meet **WCAG AA** (≥ 4.5:1 body, ≥ 3:1 large text). `slate-400` is reserved for de-emphasized meta only, and only on `white`/`slate-50` — never for actionable or essential copy.
+All ink/background pairings must meet **WCAG AA** (≥ 4.5:1 body, ≥ 3:1 large text). Warm muted ink (`#a8a29a`) is reserved for de-emphasized meta only, and only on `#f3efe8`/`#faf8f5` — never for actionable or essential copy.
 
 ---
 
@@ -223,13 +223,13 @@ Motion is part of the brand — subtle, physical, and fast. Duration budget: **~
 
 ```tsx
 {/* Shared-layout active pill */}
-<div className="relative inline-flex gap-1 rounded-full bg-slate-100 p-1">
+<div className="relative inline-flex gap-1 rounded-full bg-[#f3efe8] p-1">
   {filters.map((f) => (
     <button key={f.id} className="relative rounded-full px-4 py-1.5 text-sm font-medium">
       {active === f.id && (
         <motion.span
           layoutId="filter-pill"
-          className="absolute inset-0 rounded-full bg-white shadow"
+          className="absolute inset-0 rounded-full bg-[#f3efe8] shadow"
           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
         />
       )}
@@ -243,7 +243,7 @@ Motion is part of the brand — subtle, physical, and fast. Duration budget: **~
 
 | Need | Source |
 | --- | --- |
-| Complex forms, modals, tables, date pickers, drawers, notifications | **Ant Design v6** — styled via `ConfigProvider` (`borderRadius: 12`, `colorPrimary: '#4f46e5'`). |
+| Complex forms, modals, tables, date pickers, drawers, notifications | **Ant Design v6** — styled via `ConfigProvider` (`borderRadius: 12`, `colorPrimary: '#c2410c'`). |
 | Decorative hero accents, bento grids, marquees, animated beams, spotlight/aurora blocks | **shadcn registries** — `@shadcn`, `@magicui`, `@aceternity` (configured in `components.json`). Query the shadcn MCP before adding a decorative block. |
 | Base primitives (Button, Card, Input, Dialog) | shadcn `new-york` style in `src/components/ui`, composed with `cn()` from `@/lib/utils`. |
 
@@ -253,11 +253,11 @@ Ant Design theme baseline:
 <ConfigProvider
   theme={{
     token: {
-      colorPrimary: '#4f46e5',
-      colorInfo: '#4f46e5',
+      colorPrimary: '#c2410c',
+      colorInfo: '#c2410c',
       borderRadius: 12,
       fontFamily: "'Plus Jakarta Sans', sans-serif",
-      colorBgLayout: '#f8fafc',
+      colorBgLayout: '#faf8f5',
       wireframe: false,
     },
   }}
@@ -291,8 +291,8 @@ Rules:
 
 ### Accessibility requirements
 
-- **Keyboard focus:** every interactive element shows a visible focus ring — `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2`.
-- **Contrast:** AA minimum for all text and UI boundaries; verify semantic accents (emerald/amber/red) on both `white` and `slate-50`.
+- **Keyboard focus:** every interactive element shows a visible focus ring — `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2`.
+- **Contrast:** AA minimum for all text and UI boundaries; verify semantic accents (emerald/amber/red) on both `#f3efe8` and `#faf8f5`.
 - **Semantics:** one `<h1>` per view, ordered headings, landmarks (`header`/`main`/`footer`/`nav`), labeled icon-only buttons (`aria-label`).
 - **Motion safety:** honor `prefers-reduced-motion`; never gate content or functionality behind animation.
 - **Touch targets:** ≥ 44×44px; maintain `whileTap` feedback only as enhancement, not the sole affordance.
@@ -304,21 +304,21 @@ Rules:
 
 ```tsx
 // Page shell
-<div className="relative flex min-h-screen flex-col overflow-x-clip bg-slate-50">
+<div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf8f5]">
   <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
     {/* … */}
   </main>
 </div>
 
 // Elevated card
-<article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl">
-  <h3 className="text-lg font-semibold tracking-tight text-slate-900">{title}</h3>
-  <p className="mt-1 text-sm text-slate-600">{description}</p>
-  <span className="mt-3 inline-block text-2xl font-bold tabular-nums text-slate-900">{price}</span>
+<article className="rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl">
+  <h3 className="text-lg font-semibold tracking-tight text-[#1c1917]">{title}</h3>
+  <p className="mt-1 text-sm text-[#6b6056]">{description}</p>
+  <span className="mt-3 inline-block text-2xl font-bold tabular-nums text-[#1c1917]">{price}</span>
 </article>
 
 // Primary CTA
-<button className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:scale-[0.96]">
+<button className="inline-flex items-center gap-2 rounded-xl bg-[#c2410c] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#c2410c]/25 transition hover:bg-orange-600 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 active:scale-[0.96]">
   Add to cart
 </button>
 
@@ -334,7 +334,7 @@ Rules:
 
 - [ ] Typography uses `'Plus Jakarta Sans'`, tight display tracking, and `tabular-nums` on all numbers.
 - [ ] Surfaces follow canvas/surface/ink tokens; no gray-on-gray body copy.
-- [ ] Cards use `rounded-2xl`, 1px `slate-200` borders, and layered hover elevation.
+- [ ] Cards use `rounded-2xl`, 1px `#e7e2da` borders, and layered hover elevation.
 - [ ] Every interactive element has hover/focus/active feedback; page transitions and staggered reveals are present.
 - [ ] `prefers-reduced-motion` is respected.
 - [ ] Layouts hold at **390px**, **768px**, and **1440px** with no horizontal scroll.

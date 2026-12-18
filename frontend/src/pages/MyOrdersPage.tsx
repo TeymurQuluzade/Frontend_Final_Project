@@ -139,14 +139,14 @@ const TrackingPill = ({ trackingNumber }: { trackingNumber: string }) => {
   }
 
   return (
-    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-slate-200 bg-white pl-3 shadow-sm">
+    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#e7e2da] bg-[#f3efe8] pl-3 shadow-sm">
       <span className="max-w-[9.5rem] truncate font-mono text-[11px] font-semibold tracking-wide text-slate-600">
         {trackingNumber}
       </span>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold text-indigo-600 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9"
+        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold text-orange-600 transition-colors hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:min-h-9"
       >
         <motion.span
           key={copied ? 'copied' : 'copy'}
@@ -169,12 +169,12 @@ const ShipmentProgress = ({ status }: { status: OrderStatus }) => {
 
   return (
     <div className="relative py-1">
-      <div className="absolute left-[12.5%] right-[12.5%] top-3.5 h-0.5 rounded-full bg-slate-200" />
+      <div className="absolute left-[12.5%] right-[12.5%] top-3.5 h-0.5 rounded-full bg-[#e7e2da]" />
       <motion.div
         initial={false}
         animate={{ width: `${progressWidth}%` }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-[12.5%] top-3.5 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500"
+        className="absolute left-[12.5%] top-3.5 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500"
       />
 
       <div className="relative grid grid-cols-4">
@@ -190,16 +190,16 @@ const ShipmentProgress = ({ status }: { status: OrderStatus }) => {
               <span
                 className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold transition-colors ${
                   isDone || isCurrent
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-400'
-                } ${isCurrent ? 'ring-4 ring-indigo-100' : ''}`}
+                    ? 'border-orange-600 bg-orange-600 text-white'
+                    : 'border-[#e7e2da] bg-[#f3efe8] text-slate-400'
+                } ${isCurrent ? 'ring-4 ring-orange-100' : ''}`}
               >
                 {isDone ? <Check size={13} strokeWidth={3} /> : index + 1}
               </span>
               <span
                 className={`text-[10px] font-semibold sm:text-[11px] ${
                   isCurrent
-                    ? 'text-indigo-700'
+                    ? 'text-orange-700'
                     : isDone
                       ? 'text-slate-700'
                       : 'text-slate-400'
@@ -247,24 +247,24 @@ const OrderReceiptModal = ({
       destroyOnHidden
       title={null}
     >
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-indigo-50/60 px-5 py-5 sm:px-6">
+      <div className="overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8]">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#f3efe8] bg-gradient-to-br from-[#faf8f5] via-white to-orange-50/60 px-5 py-5 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-600 text-white shadow-lg shadow-orange-600/25">
               <Store size={20} />
             </span>
             <div>
-              <p className="text-base font-extrabold tracking-tight text-slate-900">
+              <p className="text-base font-extrabold tracking-tight text-[#1c1917]">
                 ShopEase
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-600">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-600">
                 Commercial receipt
               </p>
             </div>
           </div>
 
           <div className="text-left sm:text-right">
-            <p className="font-mono text-sm font-bold tabular-nums text-slate-900">
+            <p className="font-mono text-sm font-bold tabular-nums text-[#1c1917]">
               {invoiceNumber}
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -279,7 +279,7 @@ const OrderReceiptModal = ({
           </div>
         </div>
 
-        <div className="grid gap-4 border-b border-slate-100 px-5 py-5 sm:grid-cols-2 sm:px-6">
+        <div className="grid gap-4 border-b border-[#f3efe8] px-5 py-5 sm:grid-cols-2 sm:px-6">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
               Order details
@@ -287,19 +287,19 @@ const OrderReceiptModal = ({
             <dl className="mt-2 space-y-1.5 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-slate-500">Order ID</dt>
-                <dd className="font-mono font-semibold tabular-nums text-slate-900">
+                <dd className="font-mono font-semibold tabular-nums text-[#1c1917]">
                   #{order.id}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-slate-500">Tracking</dt>
-                <dd className="max-w-[11rem] truncate font-mono text-xs font-semibold text-slate-900">
+                <dd className="max-w-[11rem] truncate font-mono text-xs font-semibold text-[#1c1917]">
                   {order.trackingNumber || 'Not assigned yet'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-slate-500">Placed</dt>
-                <dd className="text-slate-900">
+                <dd className="text-[#1c1917]">
                   {formatDateTime(order.createdAt)}
                 </dd>
               </div>
@@ -311,9 +311,9 @@ const OrderReceiptModal = ({
               Ship to
             </p>
             <div className="mt-2 flex items-start gap-2 text-sm text-slate-700">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-indigo-500" />
+              <MapPin size={15} className="mt-0.5 shrink-0 text-orange-500" />
               <div className="min-w-0">
-                <p className="font-semibold text-slate-900">
+                <p className="font-semibold text-[#1c1917]">
                   {order.shippingAddress || 'No street address provided'}
                 </p>
                 <p className="text-slate-500">
@@ -326,7 +326,7 @@ const OrderReceiptModal = ({
             </div>
             <p className="mt-3 text-sm text-slate-500">
               Payment method:{' '}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[#1c1917]">
                 {getPaymentLabel(order)}
               </span>
             </p>
@@ -334,21 +334,21 @@ const OrderReceiptModal = ({
         </div>
 
         <div className="px-5 py-5 sm:px-6">
-          <ul className="divide-y divide-slate-100 sm:hidden">
+          <ul className="divide-y divide-[#f3efe8] sm:hidden">
             {order.items.map((item, index) => (
               <li
                 key={`${order.id}-receipt-mobile-${item.productId}-${index}`}
                 className="flex items-start justify-between gap-3 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-semibold text-[#1c1917]">
                     {item.title}
                   </p>
                   <p className="mt-0.5 text-xs tabular-nums text-slate-500">
                     Qty {item.quantity} × ${item.price.toFixed(2)}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">
+                <span className="shrink-0 text-sm font-semibold tabular-nums text-[#1c1917]">
                   ${(item.price * item.quantity).toFixed(2)}
                 </span>
               </li>
@@ -357,7 +357,7 @@ const OrderReceiptModal = ({
 
           <table className="hidden w-full border-collapse text-sm sm:table">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <tr className="border-b border-[#e7e2da] text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                 <th className="pb-2 pr-3 font-semibold">Item</th>
                 <th className="pb-2 pr-3 text-center font-semibold">Qty</th>
                 <th className="pb-2 pr-3 text-right font-semibold">
@@ -366,11 +366,11 @@ const OrderReceiptModal = ({
                 <th className="pb-2 text-right font-semibold">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#f3efe8]">
               {order.items.map((item, index) => (
                 <tr key={`${order.id}-receipt-${item.productId}-${index}`}>
                   <td className="py-2.5 pr-3">
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-[#1c1917]">
                       {item.title}
                     </p>
                   </td>
@@ -380,7 +380,7 @@ const OrderReceiptModal = ({
                   <td className="py-2.5 pr-3 text-right tabular-nums text-slate-600">
                     ${item.price.toFixed(2)}
                   </td>
-                  <td className="py-2.5 text-right font-semibold tabular-nums text-slate-900">
+                  <td className="py-2.5 text-right font-semibold tabular-nums text-[#1c1917]">
                     ${(item.price * item.quantity).toFixed(2)}
                   </td>
                 </tr>
@@ -391,7 +391,7 @@ const OrderReceiptModal = ({
           <dl className="mt-4 ml-auto w-full max-w-xs space-y-2 text-sm">
             <div className="flex items-center justify-between gap-4 text-slate-600">
               <dt>Items subtotal</dt>
-              <dd className="font-medium tabular-nums text-slate-900">
+              <dd className="font-medium tabular-nums text-[#1c1917]">
                 ${itemsSubtotal.toFixed(2)}
               </dd>
             </div>
@@ -400,7 +400,7 @@ const OrderReceiptModal = ({
                 <dt>Shipping &amp; discounts</dt>
                 <dd
                   className={`font-medium tabular-nums ${
-                    adjustment < 0 ? 'text-emerald-600' : 'text-slate-900'
+                    adjustment < 0 ? 'text-emerald-600' : 'text-[#1c1917]'
                   }`}
                 >
                   {adjustment < 0 ? '-' : ''}$
@@ -408,16 +408,16 @@ const OrderReceiptModal = ({
                 </dd>
               </div>
             )}
-            <div className="flex items-center justify-between gap-4 border-t border-slate-200 pt-2">
-              <dt className="font-bold text-slate-900">Grand total</dt>
-              <dd className="text-lg font-extrabold tabular-nums text-slate-900">
+            <div className="flex items-center justify-between gap-4 border-t border-[#e7e2da] pt-2">
+              <dt className="font-bold text-[#1c1917]">Grand total</dt>
+              <dd className="text-lg font-extrabold tabular-nums text-[#1c1917]">
                 ${order.totalAmount.toFixed(2)}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-3 border-t border-[#f3efe8] bg-[#faf8f5]/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="flex items-center gap-1.5 text-xs text-slate-500">
             <ShieldCheck size={14} className="text-emerald-500" />
             Thank you for shopping with ShopEase. Questions? support@shopease.com
@@ -450,15 +450,15 @@ const OrderTrackingHistory = ({ order }: { order: Order }) => {
   const historyEntries = getHistoryEntries(order)
 
   return (
-    <div className="border-t border-slate-100">
+    <div className="border-t border-[#f3efe8]">
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:px-5"
+        className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-[#faf8f5] sm:px-5"
       >
         <span className="inline-flex items-center gap-2">
-          <Truck size={15} className="text-indigo-500" />
+          <Truck size={15} className="text-orange-500" />
           Tracking History ({historyEntries.length})
         </span>
         <motion.span
@@ -566,7 +566,7 @@ const MyOrdersPage = () => {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center rounded-2xl border border-slate-200 bg-white py-24">
+      <div className="flex justify-center rounded-2xl border border-[#e7e2da] bg-[#f3efe8] py-24">
         <Spin size="large" />
       </div>
     )
@@ -586,7 +586,7 @@ const MyOrdersPage = () => {
   return (
     <div className="space-y-6 px-3 sm:px-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1c1917] sm:text-3xl">
           My orders
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -595,7 +595,7 @@ const MyOrdersPage = () => {
       </div>
 
       {sortedOrders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-[#f3efe8] py-16">
           <Empty description="You haven't placed any orders yet">
             <Link to="/">
               <Button type="primary">Start shopping</Button>
@@ -604,7 +604,7 @@ const MyOrdersPage = () => {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+          <div className="flex flex-wrap gap-2 rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-2 shadow-sm">
             {filterOptions.map((option) => {
               const isActive = statusFilter === option.key
 
@@ -618,13 +618,13 @@ const MyOrdersPage = () => {
                   className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
                     isActive
                       ? 'text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 hover:text-[#1c1917]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="ordersStatusPill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 shadow-lg shadow-indigo-500/25"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 shadow-lg shadow-orange-500/25"
                       transition={{
                         type: 'spring',
                         stiffness: 400,
@@ -637,7 +637,7 @@ const MyOrdersPage = () => {
                     className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                       isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-slate-500'
+                        : 'bg-[#f3efe8] text-slate-500'
                     }`}
                   >
                     {counts[option.key]}
@@ -660,7 +660,7 @@ const MyOrdersPage = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="rounded-2xl border border-dashed border-slate-300 bg-white py-12 text-center"
+                className="rounded-2xl border border-dashed border-slate-300 bg-[#f3efe8] py-12 text-center"
               >
                 <p className="text-sm font-medium text-slate-600">
                   No {statusFilter} orders right now.
@@ -691,12 +691,12 @@ const MyOrdersPage = () => {
                   delay: Math.min(index * 0.07, 0.4),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
+                className="overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm transition-shadow hover:shadow-lg"
               >
-                <header className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
+                <header className="flex flex-col gap-3 border-b border-[#f3efe8] bg-[#faf8f5]/70 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-[#1c1917]">
                         Order #{order.id}
                       </p>
                       <Tag
@@ -720,7 +720,7 @@ const MyOrdersPage = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                    <span className="text-lg font-bold tabular-nums text-slate-900">
+                    <span className="text-lg font-bold tabular-nums text-[#1c1917]">
                       ${order.totalAmount.toFixed(2)}
                     </span>
 
@@ -755,7 +755,7 @@ const MyOrdersPage = () => {
                   </div>
                 </header>
 
-                <div className="border-b border-slate-100 px-4 py-5 sm:px-5">
+                <div className="border-b border-[#f3efe8] px-4 py-5 sm:px-5">
                   {isCancelled ? (
                     <Alert
                       type="error"
@@ -769,7 +769,7 @@ const MyOrdersPage = () => {
                   )}
                 </div>
 
-                <div className="grid gap-4 border-b border-slate-100 px-4 py-4 sm:grid-cols-2 sm:px-5">
+                <div className="grid gap-4 border-b border-[#f3efe8] px-4 py-4 sm:grid-cols-2 sm:px-5">
                   <div>
                     <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
                       <MapPin size={14} />
@@ -809,7 +809,7 @@ const MyOrdersPage = () => {
                   </div>
                 </div>
 
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-[#f3efe8]">
                   {order.items.map((item, index) => (
                     <li
                       key={`${order.id}-${item.productId}-${index}`}
@@ -817,7 +817,7 @@ const MyOrdersPage = () => {
                     >
                       <Link
                         to={`/products/${item.productId}`}
-                        className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:h-14 sm:w-14"
+                        className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#f3efe8] sm:h-14 sm:w-14"
                       >
                         <img
                           src={item.image}
@@ -829,7 +829,7 @@ const MyOrdersPage = () => {
                       <div className="min-w-0 flex-1">
                         <Link
                           to={`/products/${item.productId}`}
-                          className="line-clamp-1 text-sm font-medium text-slate-900 hover:text-indigo-600"
+                          className="line-clamp-1 text-sm font-medium text-[#1c1917] hover:text-orange-600"
                         >
                           {item.title}
                         </Link>
@@ -838,7 +838,7 @@ const MyOrdersPage = () => {
                         </p>
                       </div>
 
-                      <span className="text-sm font-semibold tabular-nums text-slate-900">
+                      <span className="text-sm font-semibold tabular-nums text-[#1c1917]">
                         ${(item.price * item.quantity).toFixed(2)}
                       </span>
                     </li>

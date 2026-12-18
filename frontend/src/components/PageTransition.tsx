@@ -17,7 +17,7 @@ const PageTransition = ({ children }: PageTransitionProps) => {
     <>
       <motion.div
         aria-hidden
-        className="fixed inset-x-0 top-0 z-[120] h-[3px] origin-left bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 shadow-[0_0_18px_rgba(139,92,246,0.75)]"
+        className="fixed inset-x-0 top-0 z-[120] h-[3px] origin-left bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 shadow-[0_0_18px_rgba(180,83,9,0.75)]"
         style={{ scaleX }}
       />
       <motion.div

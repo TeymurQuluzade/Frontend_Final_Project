@@ -72,7 +72,7 @@ const overviewHighlights = [
     icon: BadgeCheck,
     title: 'Verified quality',
     description: 'Backed by real customer reviews and ratings.',
-    tone: 'bg-indigo-50 text-indigo-600',
+    tone: 'bg-orange-50 text-orange-600',
   },
   {
     icon: Package,
@@ -131,12 +131,12 @@ const ratingMoods: Record<number, { label: string; className: string }> = {
 }
 
 const avatarGradients = [
-  'from-indigo-500 to-violet-500',
+  'from-orange-500 to-amber-500',
   'from-emerald-500 to-teal-500',
   'from-rose-500 to-pink-500',
   'from-amber-500 to-orange-500',
   'from-sky-500 to-cyan-500',
-  'from-fuchsia-500 to-purple-500',
+  'from-rose-500 to-rose-500',
 ]
 
 const getInitials = (name: string) =>
@@ -195,7 +195,7 @@ const AnimatedRatingStars = ({ value }: { value: number }) => (
           }}
           className="relative inline-flex"
         >
-          <Star size={20} className="text-slate-200" fill="currentColor" />
+          <Star size={20} className="text-[#e7e2da]" fill="currentColor" />
           <span
             className="absolute inset-y-0 left-0 overflow-hidden"
             style={{ width: `${fill * 100}%` }}
@@ -344,7 +344,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-slate-900">
+        <h2 className="text-xl font-bold tracking-tight text-[#1c1917]">
           Customer Reviews &amp; Ratings
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -357,11 +357,11 @@ const ProductReviews = ({ product }: { product: Product }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-indigo-50/60 p-5 shadow-sm sm:p-7"
+          className="mt-6 overflow-hidden rounded-3xl border border-[#e7e2da] bg-gradient-to-br from-white via-[#faf8f5] to-orange-50/60 p-5 shadow-sm sm:p-7"
         >
           <div className="grid gap-6 sm:grid-cols-[220px_1fr]">
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/80 p-4 text-center shadow-sm ring-1 ring-slate-100">
-              <p className="text-5xl font-black tracking-tighter text-slate-900">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/80 p-4 text-center shadow-sm ring-1 ring-[#f3efe8]">
+              <p className="text-5xl font-black tracking-tighter text-[#1c1917]">
                 {averageRating.toFixed(1)}
                 <span className="ml-1 text-lg font-semibold text-slate-400">
                   / 5
@@ -383,7 +383,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
             <div>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-bold text-[#1c1917]">
                     Rating breakdown
                   </p>
                   <p className="text-xs text-slate-500">
@@ -395,8 +395,8 @@ const ProductReviews = ({ product }: { product: Product }) => {
                   onClick={() => setRatingFilter(null)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     ratingFilter === null
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#1c1917] text-white shadow-sm'
+                      : 'bg-[#f3efe8] text-slate-600 ring-1 ring-[#e7e2da] hover:bg-[#f3efe8]'
                   }`}
                 >
                   All Ratings
@@ -421,18 +421,18 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       aria-pressed={isActive}
                       className={`group flex w-full items-center gap-3 rounded-xl px-2.5 py-1.5 text-left transition ${
                         isActive
-                          ? 'bg-white shadow-sm ring-1 ring-indigo-200'
+                          ? 'bg-[#f3efe8] shadow-sm ring-1 ring-orange-200'
                           : 'hover:bg-white/70'
                       }`}
                     >
                       <span
                         className={`w-12 shrink-0 text-xs font-bold ${
-                          isActive ? 'text-indigo-700' : 'text-slate-600'
+                          isActive ? 'text-orange-700' : 'text-slate-600'
                         }`}
                       >
                         {bucket.star} star
                       </span>
-                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200/80">
+                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#e7e2da]/80">
                         <motion.span
                           initial={{ width: 0 }}
                           animate={{ width: `${percent}%` }}
@@ -443,7 +443,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                           }}
                           className={`block h-full rounded-full ${
                             isActive
-                              ? 'bg-gradient-to-r from-indigo-500 to-fuchsia-500'
+                              ? 'bg-gradient-to-r from-orange-500 to-rose-500'
                               : 'bg-gradient-to-r from-amber-400 to-orange-500'
                           }`}
                         />
@@ -466,7 +466,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden"
               >
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-100 bg-indigo-50/80 px-4 py-2.5 text-sm text-indigo-800">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-orange-100 bg-orange-50/80 px-4 py-2.5 text-sm text-orange-800">
                   <span className="font-medium">
                     Showing {filteredReviews.length} {ratingFilter}-star review
                     {filteredReviews.length === 1 ? '' : 's'}
@@ -474,7 +474,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                   <button
                     type="button"
                     onClick={() => setRatingFilter(null)}
-                    className="font-semibold text-indigo-600 hover:text-indigo-800"
+                    className="font-semibold text-orange-600 hover:text-orange-800"
                   >
                     Clear filter
                   </button>
@@ -491,18 +491,18 @@ const ProductReviews = ({ product }: { product: Product }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          className="mt-6 overflow-hidden rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[#1c1917]">
                 Share your experience
               </h3>
               <p className="mt-0.5 text-xs text-slate-500">
                 A star rating is enough — written reviews are optional.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-indigo-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold text-orange-700">
               <Sparkles size={12} /> Instant publish
             </span>
           </div>
@@ -568,14 +568,14 @@ const ProductReviews = ({ product }: { product: Product }) => {
               htmlType="submit"
               loading={isSubmitting}
               icon={<Sparkles size={15} />}
-              className="!h-11 !rounded-xl !font-bold !shadow-lg !shadow-indigo-500/20"
+              className="!h-11 !rounded-xl !font-bold !shadow-lg !shadow-orange-500/20"
             >
               Submit review
             </Button>
           </Form>
         </motion.div>
       ) : (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-300 bg-[#faf8f5] p-4 text-sm text-slate-600">
           <span>
             {user
               ? 'Only customer accounts can rate products.'
@@ -584,7 +584,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
           {!user && (
             <Link
               to="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700"
+              className="font-semibold text-orange-600 hover:text-orange-700"
             >
               Log in to review
             </Link>
@@ -610,7 +610,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center"
+            className="rounded-3xl border border-dashed border-slate-300 bg-[#f3efe8] p-8 text-center"
           >
             <p className="text-sm font-medium text-slate-700">
               No {ratingFilter}-star reviews yet.
@@ -646,9 +646,9 @@ const ProductReviews = ({ product }: { product: Product }) => {
                     delay: Math.min(index * 0.05, 0.3),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg sm:p-5"
+                  className="group relative overflow-hidden rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-4 shadow-sm transition-shadow hover:shadow-lg sm:p-5"
                 >
-                  <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                   <div className="flex items-start gap-3">
                     <div
@@ -661,7 +661,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-[#1c1917]">
                           {review.user.name}
                         </p>
                         {review.verifiedPurchase && (
@@ -720,7 +720,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       {comment}
                     </p>
                   ) : (
-                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-500">
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f3efe8] px-3 py-1 text-[11px] font-medium text-slate-500">
                       <MessageSquare size={12} />
                       Rated without a written comment
                     </span>
@@ -736,7 +736,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         hasVoted
                           ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
+                          : 'border-[#e7e2da] bg-[#f3efe8] text-slate-600 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700'
                       }`}
                     >
                       {isPendingHelpful ? (
@@ -786,8 +786,8 @@ const ProductReviews = ({ product }: { product: Product }) => {
       >
         {replyingReview && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
-              <span className="font-semibold text-slate-900">
+            <div className="rounded-xl bg-[#faf8f5] p-3 text-sm text-slate-600">
+              <span className="font-semibold text-[#1c1917]">
                 {replyingReview.user.name}
               </span>{' '}
               wrote: {replyingReview.comment?.trim() || 'Star rating only'}
@@ -863,7 +863,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
     <div className="space-y-6">
       <Link
         to="/"
-        className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-orange-600 hover:text-orange-700"
       >
         ← Back to Shop
       </Link>
@@ -883,7 +883,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               width={24}
               height={24}
               cr={1}
-              className="text-indigo-400 opacity-[0.18] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+              className="text-orange-400 opacity-[0.18] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
             />
           </div>
           <div className="relative z-10">
@@ -900,13 +900,13 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          className="flex flex-col rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-sm sm:p-8"
         >
           <Tag color="geekblue" className="w-fit">
             {product.category}
           </Tag>
 
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#1c1917]">
             {product.title}
           </h1>
 
@@ -970,7 +970,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-600"
+              className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-600"
             >
               {quantity} × ${product.price.toFixed(2)}
             </motion.span>
@@ -982,10 +982,10 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={!inStock || isShop}
-                background="#4f46e5"
+                background="#c2410c"
                 shimmerColor="#c7d2fe"
                 borderRadius="12px"
-                className="!h-12 w-full !px-6 !text-sm !font-bold shadow-lg shadow-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="!h-12 w-full !px-6 !text-sm !font-bold shadow-lg shadow-orange-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <ShoppingCart size={18} />
@@ -1003,7 +1003,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors ${
                   isWishlisted
                     ? 'border-rose-200 bg-rose-50 text-rose-600'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600'
+                    : 'border-[#e7e2da] bg-[#f3efe8] text-slate-700 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600'
                 }`}
               >
                 <motion.span
@@ -1032,13 +1032,13 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           )}
 
           <div className="mt-auto flex flex-wrap gap-2 pt-6 text-[11px] font-semibold text-slate-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-emerald-200 hover:text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-emerald-200 hover:text-emerald-700">
               <Lock size={12} className="text-emerald-500" /> Secure checkout
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-indigo-200 hover:text-indigo-700">
-              <Truck size={12} className="text-indigo-500" /> Tracked delivery
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-orange-200 hover:text-orange-700">
+              <Truck size={12} className="text-orange-500" /> Tracked delivery
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-sky-200 hover:text-sky-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-sky-200 hover:text-sky-700">
               <RotateCcw size={12} className="text-sky-500" /> 30-day returns
             </span>
           </div>
@@ -1050,7 +1050,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        className="rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm sm:p-6"
       >
         <div
           role="tablist"
@@ -1071,13 +1071,13 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 className={`relative inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   isActive
                     ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 hover:text-[#1c1917]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="productViewPill"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 shadow-lg shadow-indigo-500/30"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 shadow-lg shadow-orange-500/30"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -1102,7 +1102,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-bold text-[#1c1917]">
                     About this product
                   </h2>
                   <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-600">
@@ -1121,7 +1121,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: index * 0.05 }}
                         whileHover={{ y: -3 }}
-                        className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4"
+                        className="flex items-start gap-3 rounded-2xl border border-[#f3efe8] bg-[#faf8f5]/70 p-4"
                       >
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${highlight.tone}`}
@@ -1129,7 +1129,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                           <Icon size={18} />
                         </span>
                         <div>
-                          <p className="text-sm font-bold text-slate-900">
+                          <p className="text-sm font-bold text-[#1c1917]">
                             {highlight.title}
                           </p>
                           <p className="mt-0.5 text-xs leading-5 text-slate-500">
@@ -1163,13 +1163,13 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: index * 0.05 }}
                         whileHover={{ y: -3 }}
-                        className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4"
+                        className="flex items-start gap-3 rounded-2xl border border-[#f3efe8] bg-[#faf8f5]/70 p-4"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3efe8] text-orange-600 shadow-sm">
                           <Icon size={18} />
                         </span>
                         <div>
-                          <p className="text-sm font-bold text-slate-900">
+                          <p className="text-sm font-bold text-[#1c1917]">
                             {highlight.title}
                           </p>
                           <p className="mt-0.5 text-xs leading-5 text-slate-500">
@@ -1181,9 +1181,9 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                   })}
                 </div>
 
-                <div className="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 text-sm text-indigo-900">
+                <div className="rounded-2xl border border-orange-100 bg-orange-50/70 p-4 text-sm text-orange-900">
                   <p className="font-semibold">Estimated delivery</p>
-                  <p className="mt-1 text-indigo-700">
+                  <p className="mt-1 text-orange-700">
                     Most orders arrive within 2–4 business days. You will
                     receive a tracking link by email as soon as your parcel is
                     on its way.
@@ -1216,10 +1216,10 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                 Curated from {product.category}
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#1c1917]">
                 You May Also Like
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -1228,7 +1228,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
             </div>
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-indigo-600 transition-colors hover:border-indigo-200 hover:bg-indigo-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-4 text-sm font-semibold text-orange-600 transition-colors hover:border-orange-200 hover:bg-orange-50"
             >
               Browse all
             </Link>
@@ -1239,26 +1239,26 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               <Link
                 key={item.id}
                 to={`/products/${item.id}`}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl"
+                className="group overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#f3efe8]">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1c1917]/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
                 <div className="p-3.5">
                   <p className="truncate text-[11px] font-semibold text-slate-400">
                     {item.category}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600">
+                  <p className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-[#1c1917] transition-colors group-hover:text-orange-600">
                     {item.title}
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-base font-extrabold tabular-nums text-slate-900">
+                    <span className="text-base font-extrabold tabular-nums text-[#1c1917]">
                       ${item.price.toFixed(2)}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold tabular-nums text-amber-600">
@@ -1292,7 +1292,7 @@ const ProductDetailsPage = () => {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center rounded-2xl border border-slate-200 bg-white py-24">
+      <div className="flex justify-center rounded-2xl border border-[#e7e2da] bg-[#f3efe8] py-24">
         <Spin size="large" />
       </div>
     )
@@ -1300,7 +1300,7 @@ const ProductDetailsPage = () => {
 
   if (isError || !product) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-[#f3efe8] py-16">
         <Empty description="Product not found">
           <Link to="/">
             <Button type="primary">Back to shop</Button>

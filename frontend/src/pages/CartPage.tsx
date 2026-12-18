@@ -78,10 +78,10 @@ const CardPaymentIcon = () => (
       height="24"
       rx="4"
       fill="#eef2ff"
-      stroke="#a5b4fc"
+      stroke="#fbbf24"
       strokeWidth="1.5"
     />
-    <rect x="1.5" y="9" width="45" height="4.5" fill="#4f46e5" opacity="0.9" />
+    <rect x="1.5" y="9" width="45" height="4.5" fill="#c2410c" opacity="0.9" />
     <rect x="7" y="18" width="7" height="4.5" rx="1" fill="#c7d2fe" />
     <circle cx="21" cy="20.5" r="5" fill="#ef4444" opacity="0.9" />
     <circle cx="29" cy="20.5" r="5" fill="#f59e0b" opacity="0.9" />
@@ -428,12 +428,12 @@ const CartPage = () => {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="relative overflow-hidden rounded-3xl border border-dashed border-slate-300 bg-white py-16">
+        <div className="relative overflow-hidden rounded-3xl border border-dashed border-slate-300 bg-[#f3efe8] py-16">
           <DotPattern
             width={20}
             height={20}
             cr={1}
-            className="text-indigo-400 opacity-[0.08]"
+            className="text-orange-400 opacity-[0.08]"
           />
           <div className="relative">
             <Empty description="Your cart is empty">
@@ -450,7 +450,7 @@ const CartPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-[#1c1917]">
           Checkout
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -476,16 +476,16 @@ const CartPage = () => {
               className={`relative overflow-hidden rounded-2xl border p-4 shadow-sm transition-colors sm:p-5 ${
                 hasFreeShipping
                   ? 'border-emerald-200 bg-emerald-50/80'
-                  : 'border-slate-200 bg-white'
+                  : 'border-[#e7e2da] bg-[#f3efe8]'
               }`}
             >
-              <div className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-indigo-400/10 blur-2xl" />
+              <div className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-orange-400/10 blur-2xl" />
               <div className="relative flex items-start gap-3">
                 <span
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${
                     hasFreeShipping
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-indigo-50 text-indigo-600'
+                      : 'bg-orange-50 text-orange-600'
                   }`}
                 >
                   {hasFreeShipping ? <Check size={18} /> : <Truck size={18} />}
@@ -497,7 +497,7 @@ const CartPage = () => {
                       className={`text-sm font-semibold ${
                         hasFreeShipping
                           ? 'text-emerald-800'
-                          : 'text-slate-900'
+                          : 'text-[#1c1917]'
                       }`}
                     >
                       {hasFreeShipping
@@ -508,7 +508,7 @@ const CartPage = () => {
                       className={`text-xs font-bold tabular-nums ${
                         hasFreeShipping
                           ? 'text-emerald-700'
-                          : 'text-indigo-600'
+                          : 'text-orange-600'
                       }`}
                     >
                       ${subtotal.toFixed(2)} / ${freeShippingThreshold.toFixed(2)}
@@ -521,7 +521,7 @@ const CartPage = () => {
                     aria-valuemin={0}
                     aria-valuemax={freeShippingThreshold}
                     aria-valuenow={Math.min(subtotal, freeShippingThreshold)}
-                    className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+                    className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#f3efe8]"
                   >
                     <motion.div
                       initial={false}
@@ -533,7 +533,7 @@ const CartPage = () => {
                       className={`h-full rounded-full ${
                         hasFreeShipping
                           ? 'bg-gradient-to-r from-emerald-400 to-emerald-600'
-                          : 'bg-gradient-to-r from-indigo-600 to-violet-600'
+                          : 'bg-gradient-to-r from-orange-600 to-amber-600'
                       }`}
                     />
                   </div>
@@ -547,8 +547,8 @@ const CartPage = () => {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <ul className="divide-y divide-slate-100">
+            <section className="overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm">
+              <ul className="divide-y divide-[#f3efe8]">
                 <AnimatePresence initial={false}>
                   {items.map((item) => (
                     <motion.li
@@ -562,7 +562,7 @@ const CartPage = () => {
                     >
                     <Link
                       to={`/products/${item.product.id}`}
-                      className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100"
+                      className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f3efe8]"
                     >
                       <img
                         src={item.product.image}
@@ -574,7 +574,7 @@ const CartPage = () => {
                     <div className="min-w-0 flex-1">
                       <Link
                         to={`/products/${item.product.id}`}
-                        className="line-clamp-2 font-semibold text-slate-900 hover:text-indigo-600"
+                        className="line-clamp-2 font-semibold text-[#1c1917] hover:text-orange-600"
                       >
                         {item.product.title}
                       </Link>
@@ -602,7 +602,7 @@ const CartPage = () => {
                         aria-label={`Quantity for ${item.product.title}`}
                       />
 
-                      <span className="w-20 text-right font-semibold tabular-nums text-slate-900">
+                      <span className="w-20 text-right font-semibold tabular-nums text-[#1c1917]">
                         ${(item.product.price * item.quantity).toFixed(2)}
                       </span>
 
@@ -624,7 +624,7 @@ const CartPage = () => {
             </section>
 
             <Card variant="outlined" className="shadow-sm">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-[#1c1917]">
                 Delivery details
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -659,13 +659,13 @@ const CartPage = () => {
                           aria-pressed={isSelected}
                           className={`rounded-2xl border-2 p-3 text-left transition-all ${
                             isSelected
-                              ? 'border-indigo-500 bg-indigo-50 shadow-sm'
-                              : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                              ? 'border-orange-500 bg-orange-50 shadow-sm'
+                              : 'border-[#e7e2da] bg-[#f3efe8] hover:border-orange-300 hover:bg-[#faf8f5]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                              <MapPin size={14} className="text-indigo-500" />
+                            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#1c1917]">
+                              <MapPin size={14} className="text-orange-500" />
                               {address.label}
                             </span>
                             {address.isDefault && (
@@ -772,7 +772,7 @@ const CartPage = () => {
                 </div>
               )}
 
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+              <h3 className="mt-4 text-lg font-semibold text-[#1c1917]">
                 Payment method
               </h3>
               <p className="mt-1 text-sm text-slate-500">
@@ -797,15 +797,15 @@ const CartPage = () => {
                       aria-pressed={isSelected}
                       className={`h-44 w-full rounded-2xl border-2 p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none ${
                         isSelected
-                          ? 'border-indigo-500 bg-indigo-50 shadow-sm'
-                          : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                          ? 'border-orange-500 bg-orange-50 shadow-sm'
+                          : 'border-[#e7e2da] bg-[#f3efe8] hover:border-orange-300 hover:bg-[#faf8f5]'
                       }`}
                     >
                       <span
                         className={`mb-2.5 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
                           isSelected
-                            ? 'border-indigo-600 bg-indigo-600'
-                            : 'border-slate-300 bg-white'
+                            ? 'border-orange-600 bg-orange-600'
+                            : 'border-slate-300 bg-[#f3efe8]'
                         }`}
                       >
                         {isSelected && (
@@ -821,7 +821,7 @@ const CartPage = () => {
                         {renderPaymentIcon(option.value)}
                       </span>
 
-                      <span className="text-sm font-semibold text-slate-900">
+                      <span className="text-sm font-semibold text-[#1c1917]">
                         {option.title}
                       </span>
                       <span className="mt-0.5 text-xs text-slate-500">
@@ -873,12 +873,12 @@ const CartPage = () => {
                               aria-pressed={isSelected}
                               className={`rounded-2xl border-2 p-3 text-left transition-all ${
                                 isSelected
-                                  ? 'border-indigo-500 bg-indigo-50 shadow-sm'
-                                  : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                                  ? 'border-orange-500 bg-orange-50 shadow-sm'
+                                  : 'border-[#e7e2da] bg-[#f3efe8] hover:border-orange-300 hover:bg-[#faf8f5]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-sm font-semibold text-slate-900">
+                                <span className="text-sm font-semibold text-[#1c1917]">
                                   {card.brand}
                                 </span>
                                 {card.isDefault && (
@@ -910,10 +910,10 @@ const CartPage = () => {
                     <motion.div
                       whileHover={{ y: -4, scale: 1.01 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                      className="card-shimmer group relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 p-5 text-white shadow-lg ring-1 ring-white/10"
+                      className="card-shimmer group relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-orange-700 to-amber-800 p-5 text-white shadow-lg ring-1 ring-white/10"
                     >
                       <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-                      <div className="pointer-events-none absolute -bottom-12 left-6 h-28 w-28 rounded-full bg-fuchsia-400/20 blur-2xl" />
+                      <div className="pointer-events-none absolute -bottom-12 left-6 h-28 w-28 rounded-full bg-rose-400/20 blur-2xl" />
                       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.18),transparent_45%)]" />
                       <div
                         aria-hidden="true"
@@ -921,7 +921,7 @@ const CartPage = () => {
                       />
 
                       <div className="relative flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">
+                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">
                           ShopEase Pay
                         </span>
                         <CreditCard size={24} />
@@ -956,7 +956,7 @@ const CartPage = () => {
                             <Wifi size={12} className="rotate-90" />
                           </span>
                         </div>
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-indigo-200">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-orange-200">
                           Debit
                         </span>
                       </div>
@@ -967,7 +967,7 @@ const CartPage = () => {
 
                       <div className="relative mt-5 flex items-end justify-between gap-3 text-xs">
                         <div className="min-w-0">
-                          <p className="uppercase tracking-wide text-indigo-300">
+                          <p className="uppercase tracking-wide text-orange-300">
                             Cardholder
                           </p>
                           <p className="truncate font-medium uppercase">
@@ -975,7 +975,7 @@ const CartPage = () => {
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="uppercase tracking-wide text-indigo-300">
+                          <p className="uppercase tracking-wide text-orange-300">
                             Expires
                           </p>
                           <p className="font-medium tabular-nums">
@@ -1134,13 +1134,13 @@ const CartPage = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.25, ease: 'easeOut' }}
-                    className="mt-6 flex items-start gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 p-4"
+                    className="mt-6 flex items-start gap-3 rounded-2xl border border-orange-100 bg-orange-50 p-4"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3efe8] text-orange-600 shadow-sm">
                       <Wallet size={20} />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-[#1c1917]">
                         Express digital wallet checkout
                       </p>
                       <p className="mt-1 text-sm text-slate-600">
@@ -1168,11 +1168,11 @@ const CartPage = () => {
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                     className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-100 bg-amber-50 p-4"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3efe8] text-amber-600 shadow-sm">
                       <Banknote size={20} />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-[#1c1917]">
                         Cash on Delivery
                       </p>
                       <p className="mt-1 text-sm text-slate-600">
@@ -1186,7 +1186,7 @@ const CartPage = () => {
             </Card>
           </div>
 
-          <aside className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_30px_70px_-45px_rgba(79,70,229,0.45)] lg:sticky lg:top-24">
+          <aside className="relative overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-[0_30px_70px_-45px_rgba(194,65,12,0.45)] lg:sticky lg:top-24">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute right-0 top-0 h-40 w-40 overflow-hidden [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_72%)]"
@@ -1195,24 +1195,24 @@ const CartPage = () => {
                 width={16}
                 height={16}
                 cr={1}
-                className="text-indigo-500 opacity-[0.14]"
+                className="text-orange-500 opacity-[0.14]"
               />
             </div>
             <BorderBeam
               size={240}
               duration={9}
-              colorFrom="#4f46e5"
-              colorTo="#7c3aed"
+              colorFrom="#c2410c"
+              colorTo="#b45309"
               borderWidth={1.5}
             />
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-[#1c1917]">
               Order summary
             </h2>
 
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-center justify-between text-slate-600">
                 <dt>Subtotal</dt>
-                <dd className="font-medium tabular-nums text-slate-900">
+                <dd className="font-medium tabular-nums text-[#1c1917]">
                   ${subtotal.toFixed(2)}
                 </dd>
               </div>
@@ -1226,7 +1226,7 @@ const CartPage = () => {
                   className={
                     shippingFee === 0
                       ? 'font-medium tabular-nums text-emerald-600'
-                      : 'font-medium tabular-nums text-slate-900'
+                      : 'font-medium tabular-nums text-[#1c1917]'
                   }
                 >
                   {shippingFee === 0 ? 'Free' : `$${shippingFee.toFixed(2)}`}
@@ -1252,14 +1252,14 @@ const CartPage = () => {
 
               <div className="flex items-center justify-between text-slate-600">
                 <dt>Items</dt>
-                <dd className="font-medium tabular-nums text-slate-900">
+                <dd className="font-medium tabular-nums text-[#1c1917]">
                   {itemCount}
                 </dd>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-base">
-                <dt className="font-semibold text-slate-900">Grand total</dt>
-                <dd className="font-bold tabular-nums text-slate-900">
+              <div className="flex items-center justify-between border-t border-[#e7e2da] pt-3 text-base">
+                <dt className="font-semibold text-[#1c1917]">Grand total</dt>
+                <dd className="font-bold tabular-nums text-[#1c1917]">
                   <motion.span
                     key={grandTotal.toFixed(2)}
                     initial={{ opacity: 0, y: -6, scale: 0.96 }}
@@ -1279,11 +1279,11 @@ const CartPage = () => {
               className={`relative mt-6 overflow-hidden rounded-2xl border p-4 transition-colors ${
                 promoApplied
                   ? 'border-emerald-200 bg-emerald-50/80'
-                  : 'border-indigo-100 bg-gradient-to-br from-slate-50 via-white to-indigo-50/70'
+                  : 'border-orange-100 bg-gradient-to-br from-[#faf8f5] via-white to-orange-50/70'
               }`}
             >
-              <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-indigo-400/10 blur-2xl" />
-              <div className="pointer-events-none absolute -bottom-10 -left-6 h-24 w-24 rounded-full bg-fuchsia-400/10 blur-2xl" />
+              <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-orange-400/10 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-10 -left-6 h-24 w-24 rounded-full bg-rose-400/10 blur-2xl" />
 
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -1291,7 +1291,7 @@ const CartPage = () => {
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${
                       promoApplied
                         ? 'bg-emerald-500 text-white'
-                        : 'bg-white text-indigo-600 ring-1 ring-indigo-100'
+                        : 'bg-[#f3efe8] text-orange-600 ring-1 ring-orange-100'
                     }`}
                   >
                     {promoApplied ? (
@@ -1301,7 +1301,7 @@ const CartPage = () => {
                     )}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-[#1c1917]">
                       {promoApplied ? 'Promo applied' : 'Have a promo code?'}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
@@ -1407,7 +1407,7 @@ const CartPage = () => {
                 htmlType="submit"
                 icon={<ShoppingBag size={18} />}
                 loading={isPlacingOrder}
-                className="!h-12 !rounded-xl !font-bold !shadow-lg !shadow-indigo-500/25"
+                className="!h-12 !rounded-xl !font-bold !shadow-lg !shadow-orange-500/25"
               >
                 Confirm &amp; Pay
               </Button>
@@ -1420,7 +1420,7 @@ const CartPage = () => {
 
             <Link
               to="/"
-              className="mt-3 block text-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
+              className="mt-3 block text-center text-sm font-medium text-orange-600 hover:text-orange-700"
             >
               Continue shopping
             </Link>

@@ -84,9 +84,9 @@ const ProductImageZoom = ({
           setOrigin('50% 50%')
         }}
         onMouseMove={handleMouseMove}
-        className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200/80 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+        className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-[#e7e2da]/80 bg-[#f3efe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f3efe8]">
           <img
             src={src}
             alt={alt}
@@ -96,7 +96,7 @@ const ProductImageZoom = ({
               transform: isHovering ? 'scale(2.15)' : 'scale(1)',
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1c1917]/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </div>
 
         <div className="pointer-events-none absolute left-4 top-4 flex flex-col items-start gap-2">
@@ -107,7 +107,7 @@ const ProductImageZoom = ({
                 ? { duration: 0 }
                 : { duration: 4, repeat: Infinity, ease: 'easeInOut' }
             }
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-indigo-600/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg backdrop-blur"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-orange-600/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg backdrop-blur"
           >
             <Sparkles size={12} />
             {category}
@@ -133,7 +133,7 @@ const ProductImageZoom = ({
           </motion.span>
         </div>
 
-        <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/55 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur">
+        <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#1c1917]/55 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur">
           <ZoomIn size={12} />
           <span className="hidden sm:inline">
             Hover to zoom • Click to expand
@@ -155,7 +155,7 @@ const ProductImageZoom = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
               onClick={() => setIsLightboxOpen(false)}
-              className="fixed inset-0 z-[9999] flex flex-col bg-slate-950/90 backdrop-blur-md"
+              className="fixed inset-0 z-[9999] flex flex-col bg-[#1c1917]/90 backdrop-blur-md"
             >
               <div
                 className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6"

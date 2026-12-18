@@ -42,11 +42,11 @@ const Footer = () => {
     })
 
   return (
-    <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+    <footer className="relative overflow-hidden bg-[#1c1917] text-slate-300">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl"
+        className="pointer-events-none absolute -top-36 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-orange-600/20 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -56,7 +56,7 @@ const Footer = () => {
               to="/"
               className="group inline-flex min-h-11 items-center gap-2 text-lg font-bold text-white"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-900/40 transition-transform duration-300 group-hover:scale-105">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg shadow-orange-900/40 transition-transform duration-300 group-hover:scale-105">
                 <Store size={20} />
               </span>
               ShopEase
@@ -65,7 +65,7 @@ const Footer = () => {
               Your one-stop shop for quality electronics, everyday clothing,
               home essentials, and more — all carefully selected for you.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-slate-400">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-[#1c1917] px-3 py-1.5 text-xs text-slate-400">
               <ShieldCheck size={14} className="text-emerald-400" />
               Trusted by 50,000+ shoppers
             </div>
@@ -75,7 +75,7 @@ const Footer = () => {
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-orange-400 to-rose-400"
               />
               Quick Links
             </h2>
@@ -84,9 +84,9 @@ const Footer = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-indigo-400"
+                    className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-orange-400"
                   >
-                    <span className="h-px w-0 bg-indigo-400 transition-all duration-300 group-hover:w-3" />
+                    <span className="h-px w-0 bg-orange-400 transition-all duration-300 group-hover:w-3" />
                     {link.label}
                   </Link>
                 </li>
@@ -98,7 +98,7 @@ const Footer = () => {
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-orange-400 to-rose-400"
               />
               Categories
             </h2>
@@ -111,11 +111,11 @@ const Footer = () => {
                 <li>
                   <Link
                     to="/"
-                    className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-indigo-400"
+                    className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-orange-400"
                   >
                     <ChevronRight
                       size={13}
-                      className="-ml-4 text-indigo-400 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100"
+                      className="-ml-4 text-orange-400 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100"
                     />
                     <span className="transition-transform duration-300 group-hover:translate-x-0.5">
                       All products
@@ -126,11 +126,11 @@ const Footer = () => {
                   <li key={category.id}>
                     <Link
                       to={`/?category=${encodeURIComponent(category.name)}`}
-                      className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-indigo-400"
+                      className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-orange-400"
                     >
                       <ChevronRight
                         size={13}
-                        className="-ml-4 text-indigo-400 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100"
+                        className="-ml-4 text-orange-400 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100"
                       />
                       <span className="transition-transform duration-300 group-hover:translate-x-0.5">
                         {category.name}
@@ -146,7 +146,7 @@ const Footer = () => {
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-orange-400 to-rose-400"
               />
               Customer Support
             </h2>
@@ -154,11 +154,11 @@ const Footer = () => {
               <li>
                 <a
                   href="mailto:support@shopease.com"
-                  className="group flex items-center gap-2 transition-colors hover:text-indigo-300"
+                  className="group flex items-center gap-2 transition-colors hover:text-orange-300"
                 >
                   <Mail
                     size={16}
-                    className="shrink-0 text-indigo-400 transition-transform duration-300 group-hover:-translate-y-0.5"
+                    className="shrink-0 text-orange-400 transition-transform duration-300 group-hover:-translate-y-0.5"
                   />
                   support@shopease.com
                 </a>
@@ -166,11 +166,11 @@ const Footer = () => {
               <li>
                 <a
                   href="tel:+15551234567"
-                  className="group flex items-center gap-2 transition-colors hover:text-indigo-300"
+                  className="group flex items-center gap-2 transition-colors hover:text-orange-300"
                 >
                   <Phone
                     size={16}
-                    className="shrink-0 text-indigo-400 transition-transform duration-300 group-hover:-rotate-6"
+                    className="shrink-0 text-orange-400 transition-transform duration-300 group-hover:-rotate-6"
                   />
                   +1 (555) 123-4567
                 </a>
@@ -178,7 +178,7 @@ const Footer = () => {
               <li className="flex items-start gap-2">
                 <Clock
                   size={16}
-                  className="mt-0.5 shrink-0 text-indigo-400"
+                  className="mt-0.5 shrink-0 text-orange-400"
                 />
                 <span>Monday – Friday, 9:00 AM – 6:00 PM</span>
               </li>
@@ -193,7 +193,7 @@ const Footer = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition-colors hover:text-indigo-300"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition-colors hover:text-orange-300"
             >
               Back to top
               <ArrowUp
@@ -207,7 +207,7 @@ const Footer = () => {
             {paymentBadges.map((badge) => (
               <span
                 key={badge}
-                className="cursor-default rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 hover:border-indigo-500/60 hover:text-indigo-300"
+                className="cursor-default rounded-md border border-slate-800 bg-[#1c1917] px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 hover:border-orange-500/60 hover:text-orange-300"
               >
                 {badge}
               </span>

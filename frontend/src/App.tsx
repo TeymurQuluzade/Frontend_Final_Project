@@ -154,8 +154,8 @@ const AnimatedRoutes = () => {
 function App() {
   return (
     <BrowserRouter>
-      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-slate-50">
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_15%_-10%,rgba(99,102,241,0.12),transparent_45%),radial-gradient(circle_at_85%_0%,rgba(217,70,239,0.08),transparent_40%)]" />
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#faf8f5]">
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_15%_-10%,rgba(194,65,12,0.12),transparent_45%),radial-gradient(circle_at_85%_0%,rgba(180,83,9,0.08),transparent_40%)]" />
         <AuthBootstrap />
         <CartSync />
         <Navbar />

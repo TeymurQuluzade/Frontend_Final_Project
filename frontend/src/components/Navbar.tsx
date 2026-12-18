@@ -29,8 +29,8 @@ import { logout } from '../store/slices/authSlice'
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
     isActive
-      ? 'bg-indigo-50 text-indigo-700'
-      : 'text-slate-700 hover:bg-slate-100'
+      ? 'bg-orange-50 text-orange-700'
+      : 'text-slate-700 hover:bg-[#f3efe8]'
   }`
 
 interface PressableProps {
@@ -63,15 +63,15 @@ const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => {
     <NavLink
       to={to}
       end={end}
-      className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
+      className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-[#1c1917]"
     >
       {({ isActive }) => (
         <>
-          <span className={isActive ? 'text-indigo-700' : undefined}>
+          <span className={isActive ? 'text-orange-700' : undefined}>
             {label}
           </span>
           {count > 0 && (
-            <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-fuchsia-500 px-1 text-[10px] font-bold tabular-nums text-white shadow-sm">
+            <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-rose-500 px-1 text-[10px] font-bold tabular-nums text-white shadow-sm">
               {count > 9 ? '9+' : count}
             </span>
           )}
@@ -83,10 +83,10 @@ const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => {
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 380, damping: 30 }
               }
-              className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 shadow-[0_2px_10px_rgba(99,102,241,0.5)]"
+              className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 shadow-[0_2px_10px_rgba(194,65,12,0.5)]"
             />
           ) : (
-            <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-transform duration-300 group-hover:scale-x-100" />
+            <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 transition-transform duration-300 group-hover:scale-x-100" />
           )}
         </>
       )}
@@ -174,7 +174,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="animated-gradient relative overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-white">
+      <div className="animated-gradient relative overflow-hidden bg-gradient-to-r from-orange-600 via-rose-600 to-orange-600 px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-white">
         <span className="relative z-10">
           Free Express Shipping on orders over $75 • New 2026 Collection Live
         </span>
@@ -188,30 +188,30 @@ const Navbar = () => {
             ? 'rgba(255, 255, 255, 0.74)'
             : 'rgba(255, 255, 255, 0.9)',
           boxShadow: scrolled
-            ? '0 18px 44px -34px rgba(15, 23, 42, 0.55), 0 1px 0 rgba(79, 70, 229, 0.08)'
-            : '0 1px 2px rgba(15, 23, 42, 0.04)',
+            ? '0 18px 44px -34px rgba(28, 25, 23, 0.55), 0 1px 0 rgba(194, 65, 12, 0.08)'
+            : '0 1px 2px rgba(28, 25, 23, 0.04)',
         }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
         className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${
-          scrolled ? 'border-indigo-100' : 'border-slate-200/60'
+          scrolled ? 'border-orange-100' : 'border-[#e7e2da]/60'
         }`}
       >
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-orange-400/40 to-transparent" />
 
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="group flex min-h-11 shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900"
+            className="group flex min-h-11 shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-[#1c1917]"
           >
             <motion.span
               whileHover={{ rotate: -8, scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-500/35"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 via-amber-600 to-rose-600 text-white shadow-lg shadow-orange-500/35"
             >
               <Store size={18} />
             </motion.span>
-            <span className="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1c1917] to-slate-700 bg-clip-text text-transparent">
               ShopEase
             </span>
           </Link>
@@ -262,7 +262,7 @@ const Navbar = () => {
                   whileTap={{ scale: 0.9 }}
                   whileHover={{ scale: 1.06 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-colors group-hover:bg-indigo-50 group-hover:text-indigo-700"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-colors group-hover:bg-orange-50 group-hover:text-orange-700"
                 >
                   <ShoppingCart size={20} />
                 </motion.span>
@@ -279,7 +279,7 @@ const Navbar = () => {
                         stiffness: 520,
                         damping: 16,
                       }}
-                      className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-fuchsia-600 px-1 text-[10px] font-bold text-white shadow-lg shadow-indigo-500/40"
+                      className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-br from-orange-600 to-rose-600 px-1 text-[10px] font-bold text-white shadow-lg shadow-orange-500/40"
                     >
                       {cartCount > 99 ? '99+' : cartCount}
                     </motion.span>
@@ -338,8 +338,8 @@ const Navbar = () => {
 
       <Drawer
         title={
-          <span className="flex items-center gap-2 text-slate-900">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
+          <span className="flex items-center gap-2 text-[#1c1917]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-600 to-amber-600 text-white">
               <Store size={16} />
             </span>
             ShopEase
@@ -377,7 +377,7 @@ const Navbar = () => {
               <ShoppingCart size={18} />
               <span className="flex-1">Cart</span>
               {cartCount > 0 && (
-                <Badge count={cartCount} size="small" color="#4f46e5" />
+                <Badge count={cartCount} size="small" color="#c2410c" />
               )}
             </NavLink>
           )}
@@ -440,7 +440,7 @@ const Navbar = () => {
             </NavLink>
           )}
 
-          <div className="my-2 border-t border-slate-200" />
+          <div className="my-2 border-t border-[#e7e2da]" />
 
           {user ? (
             <button

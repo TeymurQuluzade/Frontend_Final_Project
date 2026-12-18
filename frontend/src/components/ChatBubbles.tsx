@@ -45,20 +45,20 @@ const ChatBubbles = ({ contactMessage }: ChatBubblesProps) => {
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${
                 isUser
-                  ? 'rounded-br-md bg-indigo-600 text-white'
+                  ? 'rounded-br-md bg-orange-600 text-white'
                   : 'rounded-bl-md border border-emerald-100 bg-emerald-50 text-emerald-950'
               }`}
             >
               <div
                 className={`flex flex-wrap items-center gap-2 text-[11px] ${
-                  isUser ? 'text-indigo-100' : 'text-emerald-700'
+                  isUser ? 'text-orange-100' : 'text-emerald-700'
                 }`}
               >
                 <span className="font-semibold">{message.senderName}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ${
                     isUser
-                      ? 'bg-white/15 text-indigo-50'
+                      ? 'bg-white/15 text-orange-50'
                       : 'bg-emerald-100 text-emerald-700'
                   }`}
                 >
@@ -72,7 +72,7 @@ const ChatBubbles = ({ contactMessage }: ChatBubblesProps) => {
 
               <p
                 className={`mt-1 text-[10px] ${
-                  isUser ? 'text-indigo-200' : 'text-emerald-600'
+                  isUser ? 'text-orange-200' : 'text-emerald-600'
                 }`}
               >
                 {formatChatTime(message.createdAt)}

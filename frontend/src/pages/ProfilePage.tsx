@@ -128,13 +128,13 @@ const initialsOf = (name: string) =>
 const brandGradient = (brand: string) => {
   switch (brand) {
     case 'Visa':
-      return 'from-indigo-600 via-blue-700 to-slate-900'
+      return 'from-orange-600 via-blue-700 to-[#1c1917]'
     case 'Mastercard':
       return 'from-orange-500 via-red-500 to-rose-700'
     case 'Amex':
       return 'from-sky-500 via-cyan-600 to-blue-800'
     default:
-      return 'from-slate-600 via-slate-700 to-slate-900'
+      return 'from-slate-600 via-slate-700 to-[#1c1917]'
   }
 }
 
@@ -580,7 +580,7 @@ const ProfilePage = () => {
   const accountTab = (
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-slate-900">Account Info</h2>
+        <h2 className="text-lg font-semibold text-[#1c1917]">Account Info</h2>
         <p className="mt-1 text-sm text-slate-500">
           Keep your personal details up to date. Your role can only be changed by
           an administrator.
@@ -669,7 +669,7 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#1c1917]">
             {isShop ? 'Business Addresses' : 'Saved Addresses'}
           </h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -700,15 +700,15 @@ const ProfilePage = () => {
                 delay: Math.min(index * 0.06, 0.3),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-4 transition-shadow hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
                     <MapPin size={17} />
                   </span>
                   <div>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-[#1c1917]">
                       {address.label}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -779,7 +779,7 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Saved Cards</h2>
+          <h2 className="text-lg font-semibold text-[#1c1917]">Saved Cards</h2>
           <p className="mt-1 text-sm text-slate-500">
             We only ever store masked card numbers — never your full card number
             or CVV.
@@ -861,7 +861,7 @@ const ProfilePage = () => {
     <div className="space-y-6">
       <Card variant="outlined" className="shadow-sm">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#1c1917]">
             Change Password
           </h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -1020,7 +1020,7 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#1c1917]">
             Saved Wishlist
           </h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -1053,11 +1053,11 @@ const ProfilePage = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl"
             >
               <Link
                 to={`/products/${product.id}`}
-                className="relative block aspect-[4/3] overflow-hidden bg-slate-100"
+                className="relative block aspect-[4/3] overflow-hidden bg-[#f3efe8]"
               >
                 <img
                   src={product.image}
@@ -1065,7 +1065,7 @@ const ProfilePage = () => {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-indigo-600/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-orange-600/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur">
                   {product.category}
                 </span>
               </Link>
@@ -1073,12 +1073,12 @@ const ProfilePage = () => {
               <div className="p-4">
                 <Link
                   to={`/products/${product.id}`}
-                  className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors hover:text-indigo-600"
+                  className="line-clamp-2 text-sm font-bold leading-snug text-[#1c1917] transition-colors hover:text-orange-600"
                 >
                   {product.title}
                 </Link>
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="text-lg font-extrabold tabular-nums text-slate-900">
+                  <span className="text-lg font-extrabold tabular-nums text-[#1c1917]">
                     ${product.price.toFixed(2)}
                   </span>
                   <span
@@ -1219,13 +1219,13 @@ const ProfilePage = () => {
           className="overflow-hidden shadow-sm"
           styles={{ body: { padding: 0 } }}
         >
-        <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 px-6 py-8 text-white sm:px-8">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#1c1917] via-orange-950 to-amber-900 px-6 py-8 text-white sm:px-8">
           <motion.div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-80"
             style={{
               background:
-                'radial-gradient(circle at 18% 18%, rgba(129,140,248,0.38), transparent 45%), radial-gradient(circle at 82% 28%, rgba(217,70,239,0.3), transparent 45%), radial-gradient(circle at 50% 92%, rgba(56,189,248,0.24), transparent 52%)',
+                'radial-gradient(circle at 18% 18%, rgba(234,88,12,0.38), transparent 45%), radial-gradient(circle at 82% 28%, rgba(180,83,9,0.3), transparent 45%), radial-gradient(circle at 50% 92%, rgba(245,158,11,0.24), transparent 52%)',
               backgroundSize: '150% 150%',
             }}
             animate={{ backgroundPosition: ['0% 0%', '100% 60%', '0% 0%'] }}
@@ -1234,12 +1234,12 @@ const ProfilePage = () => {
           <motion.div
             animate={{ scale: [1, 1.16, 1], opacity: [0.5, 0.85, 0.5] }}
             transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-violet-500/30 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-amber-500/30 blur-3xl"
           />
           <motion.div
             animate={{ scale: [1.12, 1, 1.12], opacity: [0.4, 0.72, 0.4] }}
             transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-orange-500/25 blur-3xl"
           />
 
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -1276,11 +1276,11 @@ const ProfilePage = () => {
                     </Tag>
                   </motion.span>
                 </div>
-                <p className="mt-1 flex min-w-0 items-center gap-1.5 text-sm text-indigo-100">
+                <p className="mt-1 flex min-w-0 items-center gap-1.5 text-sm text-orange-100">
                   <Mail size={14} className="shrink-0" />
                   <span className="truncate">{user.email}</span>
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-indigo-200/80">
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-orange-200/80">
                   <Calendar size={13} />
                   Member since {formatDate(user.createdAt)}
                 </p>
@@ -1288,11 +1288,11 @@ const ProfilePage = () => {
             </div>
 
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur sm:max-w-xs">
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-100">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-orange-100">
                 <ShieldCheck size={14} />
                 Account Permissions
               </p>
-              <ul className="mt-3 space-y-1.5 text-xs text-indigo-50/90">
+              <ul className="mt-3 space-y-1.5 text-xs text-orange-50/90">
                 {permissions.map((permission) => (
                   <li key={permission} className="flex items-start gap-1.5">
                     <CheckCircle2
@@ -1309,23 +1309,23 @@ const ProfilePage = () => {
           <div className="relative mt-5 flex flex-wrap gap-2">
             <motion.span
               whileHover={{ y: -2 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-indigo-50 backdrop-blur"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-orange-50 backdrop-blur"
             >
-              <MapPin size={13} className="text-indigo-300" />
+              <MapPin size={13} className="text-orange-300" />
               {addresses.length} saved address
               {addresses.length === 1 ? '' : 'es'}
             </motion.span>
             <motion.span
               whileHover={{ y: -2 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-indigo-50 backdrop-blur"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-orange-50 backdrop-blur"
             >
-              <CreditCard size={13} className="text-fuchsia-300" />
+              <CreditCard size={13} className="text-rose-300" />
               {cards.length} saved card{cards.length === 1 ? '' : 's'}
             </motion.span>
             {!isShop && (
               <motion.span
                 whileHover={{ y: -2 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold tabular-nums text-indigo-50 backdrop-blur"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold tabular-nums text-orange-50 backdrop-blur"
               >
                 <Heart size={13} className="fill-rose-300 text-rose-300" />
                 {wishlistIds.length} saved item
@@ -1334,7 +1334,7 @@ const ProfilePage = () => {
             )}
             <motion.span
               whileHover={{ y: -2 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-indigo-50 backdrop-blur"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-orange-50 backdrop-blur"
             >
               <CheckCircle2 size={13} className="text-emerald-300" />
               {user.role === 'admin'
@@ -1351,7 +1351,7 @@ const ProfilePage = () => {
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
               Role
             </p>
-            <p className="mt-1 font-semibold text-slate-900">
+            <p className="mt-1 font-semibold text-[#1c1917]">
               {roleLabels[user.role]}
             </p>
           </div>
@@ -1359,7 +1359,7 @@ const ProfilePage = () => {
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
               Phone
             </p>
-            <p className="mt-1 font-semibold text-slate-900">
+            <p className="mt-1 font-semibold text-[#1c1917]">
               {user.phone || 'Not provided'}
             </p>
           </div>
@@ -1539,9 +1539,9 @@ const ProfilePage = () => {
           )}
 
           {editingCard && (
-            <div className="mb-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+            <div className="mb-4 rounded-xl bg-[#faf8f5] p-3 text-sm text-slate-600">
               Card ending in{' '}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[#1c1917]">
                 {editingCard.last4}
               </span>{' '}
               — the card number cannot be changed. Remove and re-add a card to
