@@ -342,7 +342,13 @@ body {
 
 /* Aurora text: freeze the gradient for visitors who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-aurora {
+  .animate-aurora,
+  .aurora-float,
+  .float-y,
+  .float-soft,
+  .animated-gradient,
+  .spin-slow,
+  .card-shimmer::after {
     animation: none !important;
   }
 }

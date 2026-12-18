@@ -1,6 +1,6 @@
 import { Badge, Button, Drawer, Dropdown } from 'antd'
 import type { MenuProps } from 'antd'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Heart,
   Home,
@@ -56,29 +56,43 @@ interface DesktopNavLinkProps {
   count?: number
 }
 
-const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => (
-  <NavLink
-    to={to}
-    end={end}
-    className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
-  >
-    {({ isActive }) => (
-      <>
-        <span className={isActive ? 'text-indigo-700' : undefined}>{label}</span>
-        {count > 0 && (
-          <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-fuchsia-500 px-1 text-[10px] font-bold text-white shadow-sm">
-            {count > 9 ? '9+' : count}
+const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => {
+  const shouldReduceMotion = useReducedMotion()
+
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
+    >
+      {({ isActive }) => (
+        <>
+          <span className={isActive ? 'text-indigo-700' : undefined}>
+            {label}
           </span>
-        )}
-        <span
-          className={`pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-transform duration-300 ${
-            isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}
-        />
-      </>
-    )}
-  </NavLink>
-)
+          {count > 0 && (
+            <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-fuchsia-500 px-1 text-[10px] font-bold tabular-nums text-white shadow-sm">
+              {count > 9 ? '9+' : count}
+            </span>
+          )}
+          {isActive ? (
+            <motion.span
+              layoutId="desktopNavUnderline"
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 380, damping: 30 }
+              }
+              className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 shadow-[0_2px_10px_rgba(99,102,241,0.5)]"
+            />
+          ) : (
+            <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-transform duration-300 group-hover:scale-x-100" />
+          )}
+        </>
+      )}
+    </NavLink>
+  )
+}
 
 const Navbar = () => {
   const dispatch = useAppDispatch()
@@ -174,12 +188,12 @@ const Navbar = () => {
             ? 'rgba(255, 255, 255, 0.74)'
             : 'rgba(255, 255, 255, 0.9)',
           boxShadow: scrolled
-            ? '0 22px 50px -30px rgba(79, 70, 229, 0.55)'
+            ? '0 18px 44px -34px rgba(15, 23, 42, 0.55), 0 1px 0 rgba(79, 70, 229, 0.08)'
             : '0 1px 2px rgba(15, 23, 42, 0.04)',
         }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className={`sticky top-0 z-50 border-b backdrop-blur-xl ${
-          scrolled ? 'border-indigo-100/80' : 'border-slate-200/60'
+        className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${
+          scrolled ? 'border-indigo-100' : 'border-slate-200/60'
         }`}
       >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent" />
@@ -236,6 +250,7 @@ const Navbar = () => {
                     shape="circle"
                     icon={<Package size={20} />}
                     aria-label="My orders"
+                    className="!h-11 !w-11"
                   />
                 </Pressable>
               </Link>
@@ -247,7 +262,7 @@ const Navbar = () => {
                   whileTap={{ scale: 0.9 }}
                   whileHover={{ scale: 1.06 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors group-hover:bg-indigo-50 group-hover:text-indigo-700"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-colors group-hover:bg-indigo-50 group-hover:text-indigo-700"
                 >
                   <ShoppingCart size={20} />
                 </motion.span>

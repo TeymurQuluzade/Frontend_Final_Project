@@ -16,11 +16,15 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useReducedMotion,
+  useScroll,
   useSpring,
+  useTransform,
 } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import {
   ArrowRight,
+  ArrowUpRight,
   BadgeCheck,
   Eye,
   Flame,
@@ -115,6 +119,15 @@ const storeHighlights = [
   },
 ]
 
+const categoryGradients = [
+  'from-indigo-600 via-violet-600 to-fuchsia-600',
+  'from-sky-500 via-indigo-500 to-violet-600',
+  'from-fuchsia-500 via-purple-600 to-indigo-700',
+  'from-emerald-500 via-teal-500 to-indigo-600',
+  'from-amber-500 via-orange-500 to-rose-600',
+  'from-rose-500 via-fuchsia-600 to-indigo-600',
+]
+
 const heroContainer: Variants = {
   hidden: {},
   show: {
@@ -166,7 +179,17 @@ const HomePage = () => {
   const rotateX = useSpring(tiltX, { stiffness: 160, damping: 18 })
   const rotateY = useSpring(tiltY, { stiffness: 160, damping: 18 })
 
+  const heroRef = useRef<HTMLElement>(null)
+  const shouldReduceMotion = useReducedMotion()
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const heroParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 72])
+  const heroParallaxStyle = shouldReduceMotion ? undefined : { y: heroParallaxY }
+
   const { data: categories = [] } = useGetCategoriesQuery()
+  const { data: allProducts = [] } = useGetProductsQuery()
   const categoryNames = ['All', ...categories.map((category) => category.name)]
   const tickerItems = [
     'Free express shipping over $75',
@@ -227,6 +250,32 @@ const HomePage = () => {
       .slice(0, 3)
       .map((product) => product.id),
   )
+
+  const categoryTiles = categories.map((category, index) => {
+    const items = allProducts.filter(
+      (product) =>
+        product.category.toLowerCase() === category.name.toLowerCase(),
+    )
+
+    return {
+      id: category.id,
+      name: category.name,
+      count: items.length,
+      cover: items[0]?.image,
+      gradient: categoryGradients[index % categoryGradients.length],
+    }
+  })
+
+  const editorPick =
+    [...allProducts]
+      .filter((product) => product.stock > 0)
+      .sort(
+        (a, b) =>
+          (b.averageRating || 0) - (a.averageRating || 0) ||
+          (b.reviewCount || 0) - (a.reviewCount || 0),
+      )[0] ??
+    allProducts[0] ??
+    null
 
   const hasActiveFilters =
     search.trim().length > 0 ||
@@ -336,7 +385,7 @@ const HomePage = () => {
   const heroMetrics = [
     {
       icon: Sparkles,
-      value: `${Math.max(20, products.length)}+`,
+      value: `${Math.max(20, allProducts.length)}+`,
       label: 'Curated Items',
     },
     { icon: Zap, value: 'Express', label: 'Fast Delivery' },
@@ -345,7 +394,10 @@ const HomePage = () => {
 
   return (
     <div className="space-y-10">
-      <section className="aurora-mesh relative overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-2xl shadow-indigo-950/30 sm:px-10 sm:py-16 lg:py-20">
+      <section
+        ref={heroRef}
+        className="aurora-mesh relative overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-2xl shadow-indigo-950/30 sm:px-10 sm:py-16 lg:py-20"
+      >
         <div className="aurora-orb aurora-float -right-24 -top-28 h-80 w-80 bg-violet-500/40" />
         <div
           className="aurora-orb aurora-float -bottom-32 left-1/4 h-96 w-96 bg-indigo-500/35"
@@ -455,6 +507,7 @@ const HomePage = () => {
             </motion.div>
           </motion.div>
 
+          <motion.div style={heroParallaxStyle}>
           <motion.div
             initial={{ opacity: 0, scale: 0.92, y: 26 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -464,7 +517,7 @@ const HomePage = () => {
             <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-fuchsia-500/30 blur-2xl" />
 
             <motion.div
-              animate={{ y: [0, -12, 0] }}
+              animate={shouldReduceMotion ? undefined : { y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               style={{ rotateX, rotateY, transformPerspective: 1000 }}
               onMouseMove={handleFeaturedMove}
@@ -545,7 +598,7 @@ const HomePage = () => {
               )}
 
               <motion.div
-                animate={{ y: [0, -8, 0] }}
+                animate={shouldReduceMotion ? undefined : { y: [0, -8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -left-5 top-16 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-slate-900 shadow-xl backdrop-blur sm:block"
               >
@@ -556,7 +609,7 @@ const HomePage = () => {
               </motion.div>
 
               <motion.div
-                animate={{ y: [0, 9, 0] }}
+                animate={shouldReduceMotion ? undefined : { y: [0, 9, 0] }}
                 transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -right-4 bottom-20 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-slate-900 shadow-xl backdrop-blur sm:block"
               >
@@ -566,6 +619,7 @@ const HomePage = () => {
                 </p>
               </motion.div>
             </motion.div>
+          </motion.div>
           </motion.div>
         </div>
       </section>
@@ -685,6 +739,193 @@ const HomePage = () => {
         </BentoGrid>
       </motion.section>
 
+      {categoryTiles.length > 0 && (
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          aria-labelledby="shop-by-category"
+          className="space-y-4"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                Curated departments
+              </p>
+              <h2
+                id="shop-by-category"
+                className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
+              >
+                Shop by category
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Jump straight into the department you came for.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleCategorySelect('All')}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-indigo-600 transition-colors hover:border-indigo-200 hover:bg-indigo-50"
+            >
+              View all products
+              <ArrowRight size={15} />
+            </button>
+          </div>
+
+          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+            {categoryTiles.map((tile) => (
+              <motion.button
+                key={tile.id}
+                type="button"
+                onClick={() => handleCategorySelect(tile.name)}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                aria-label={`Shop ${tile.name}, ${tile.count} item${tile.count === 1 ? '' : 's'}`}
+                className="group relative aspect-[4/5] w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-left shadow-sm transition-shadow duration-300 hover:shadow-xl sm:w-auto"
+              >
+                {tile.cover && (
+                  <img
+                    src={tile.cover}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-0 bg-gradient-to-br ${tile.gradient} ${
+                    tile.cover ? 'opacity-55 mix-blend-multiply' : ''
+                  }`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/5"
+                />
+                <span className="relative flex h-full flex-col justify-between p-3.5">
+                  <span className="inline-flex h-8 w-8 items-center justify-center self-end rounded-full border border-white/25 bg-white/10 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                    <ArrowUpRight size={15} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-bold leading-tight text-white">
+                      {tile.name}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] font-medium tabular-nums text-white/75">
+                      {tile.count} item{tile.count === 1 ? '' : 's'}
+                    </span>
+                  </span>
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        </motion.section>
+      )}
+
+      {editorPick && (
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          aria-labelledby="editors-spotlight"
+          className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_40px_90px_-60px_rgba(79,70,229,0.55)]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl"
+          />
+          <div className="relative grid lg:grid-cols-[1.08fr_0.92fr]">
+            <div className="group relative order-1 min-h-[17rem] overflow-hidden bg-slate-100 lg:order-2 lg:min-h-[26rem]">
+              <img
+                src={editorPick.image}
+                alt={editorPick.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/5 to-transparent" />
+              <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-bold tabular-nums text-white backdrop-blur">
+                  <Star size={12} className="fill-amber-300 text-amber-300" />
+                  {(editorPick.averageRating || 0).toFixed(1)} ·{' '}
+                  {editorPick.reviewCount || 0} review
+                  {(editorPick.reviewCount || 0) === 1 ? '' : 's'}
+                </span>
+                <Tag
+                  color="geekblue"
+                  className="m-0 border-0 !bg-indigo-600/90 !font-semibold !text-white"
+                >
+                  {editorPick.category}
+                </Tag>
+              </div>
+            </div>
+
+            <div className="relative order-2 flex flex-col justify-center p-6 sm:p-8 lg:order-1 lg:p-10">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                <Sparkles size={14} />
+                Editor&apos;s Spotlight
+              </p>
+              <h2
+                id="editors-spotlight"
+                className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl"
+              >
+                {editorPick.title}
+              </h2>
+              <p className="mt-3 line-clamp-3 max-w-md text-sm leading-7 text-slate-600 sm:text-base">
+                {editorPick.description}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                    Price
+                  </p>
+                  <p className="mt-1 text-3xl font-extrabold tabular-nums text-slate-900">
+                    ${editorPick.price.toFixed(2)}
+                  </p>
+                </div>
+                <div className="h-10 w-px bg-slate-200" aria-hidden="true" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                    Stock
+                  </p>
+                  <p
+                    className={`mt-1 text-sm font-bold tabular-nums ${
+                      editorPick.stock <= 3
+                        ? 'text-rose-600'
+                        : 'text-emerald-600'
+                    }`}
+                  >
+                    {editorPick.stock} available
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <motion.div whileTap={{ scale: 0.97 }}>
+                  <Link to={`/products/${editorPick.id}`}>
+                    <Button
+                      type="primary"
+                      size="large"
+                      className="!h-11 !rounded-xl !font-bold !shadow-lg !shadow-indigo-500/25"
+                    >
+                      Shop this pick
+                      <ArrowRight size={16} />
+                    </Button>
+                  </Link>
+                </motion.div>
+                <button
+                  type="button"
+                  onClick={() => handleCategorySelect(editorPick.category)}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                >
+                  More in {editorPick.category}
+                </button>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+      )}
+
       <section
         ref={catalogRef}
         id="catalog-section"
@@ -796,7 +1037,7 @@ const HomePage = () => {
                       type="button"
                       onClick={() => setViewMode(mode)}
                       whileTap={{ scale: 0.94 }}
-                      className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                      className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                         isActive
                           ? 'text-white'
                           : 'text-slate-600 hover:text-slate-900'
@@ -912,8 +1153,12 @@ const HomePage = () => {
                       delay: Math.min(index * 0.05, 0.35),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_10px_30px_-20px_rgba(15,23,42,0.3)] transition-shadow duration-300 hover:shadow-[0_34px_70px_-30px_rgba(79,70,229,0.5)]"
+                    className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_10px_30px_-20px_rgba(15,23,42,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-indigo-200/80 hover:shadow-[0_34px_70px_-30px_rgba(79,70,229,0.5)]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                       <Link
                         to={`/products/${product.id}`}
@@ -981,7 +1226,7 @@ const HomePage = () => {
                         whileTap={{ scale: 0.9 }}
                         whileHover={{ scale: 1.08 }}
                         onClick={() => openQuickView(product)}
-                        className="absolute right-3 top-[4.25rem] flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-indigo-600 hover:text-white sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
+                        className="absolute right-3 top-[4.75rem] flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-indigo-600 hover:text-white sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
                         aria-label={`Quick view ${product.title}`}
                       >
                         <Eye size={16} />
@@ -1073,7 +1318,7 @@ const HomePage = () => {
                             icon={<ShoppingCart size={16} />}
                             disabled={isShop || product.stock <= 0}
                             onClick={() => handleAddToCart(product)}
-                            className="!h-10 !rounded-xl !font-semibold !shadow-lg !shadow-indigo-500/25"
+                            className="!h-11 !rounded-xl !font-semibold !shadow-lg !shadow-indigo-500/25"
                           >
                             Add to cart
                           </Button>
@@ -1109,8 +1354,12 @@ const HomePage = () => {
                       delay: Math.min(index * 0.05, 0.3),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-slate-100 bg-white p-4 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.3)] transition-shadow duration-300 hover:shadow-[0_34px_70px_-32px_rgba(79,70,229,0.45)] sm:flex-row sm:p-5"
+                    className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-indigo-200/80 hover:shadow-[0_34px_70px_-32px_rgba(79,70,229,0.45)] sm:flex-row sm:p-5"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-2xl bg-slate-100 sm:h-44 sm:w-60">
                       <Link
                         to={`/products/${product.id}`}
@@ -1269,7 +1518,7 @@ const HomePage = () => {
                             icon={<ShoppingCart size={16} />}
                             disabled={isShop || product.stock <= 0}
                             onClick={() => handleAddToCart(product)}
-                            className="!h-10 !rounded-xl !font-semibold !shadow-lg !shadow-indigo-500/25"
+                            className="!h-11 !rounded-xl !font-semibold !shadow-lg !shadow-indigo-500/25"
                           >
                             Add to cart
                           </Button>
@@ -1278,7 +1527,7 @@ const HomePage = () => {
                           <Button
                             icon={<Eye size={16} />}
                             onClick={() => openQuickView(product)}
-                            className="!h-10 !rounded-xl !font-semibold"
+                            className="!h-11 !rounded-xl !font-semibold"
                           >
                             Quick view
                           </Button>
@@ -1396,7 +1645,7 @@ const HomePage = () => {
                       setQuickViewQty((value) => Math.max(1, value - 1))
                     }
                     disabled={quickViewQty <= 1}
-                    className="flex h-9 w-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-40"
                     aria-label="Decrease quantity"
                   >
                     <Minus size={14} />
@@ -1416,7 +1665,7 @@ const HomePage = () => {
                       )
                     }
                     disabled={quickViewQty >= Math.max(1, quickViewProduct.stock)}
-                    className="flex h-9 w-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-40"
                     aria-label="Increase quantity"
                   >
                     <Plus size={14} />

@@ -39,6 +39,7 @@ import {
   useCreateOrderMutation,
 } from '../store/api/apiSlice'
 import { BorderBeam } from '@/components/ui/border-beam'
+import { DotPattern } from '@/components/ui/dot-pattern'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   clearCart,
@@ -427,12 +428,20 @@ const CartPage = () => {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white py-16">
-          <Empty description="Your cart is empty">
-            <Link to="/">
-              <Button type="primary">Continue shopping</Button>
-            </Link>
-          </Empty>
+        <div className="relative overflow-hidden rounded-3xl border border-dashed border-slate-300 bg-white py-16">
+          <DotPattern
+            width={20}
+            height={20}
+            cr={1}
+            className="text-indigo-400 opacity-[0.08]"
+          />
+          <div className="relative">
+            <Empty description="Your cart is empty">
+              <Link to="/">
+                <Button type="primary">Continue shopping</Button>
+              </Link>
+            </Empty>
+          </div>
         </div>
       </div>
     )
@@ -589,7 +598,7 @@ const CartPage = () => {
                             )
                           }
                         }}
-                        className="w-20"
+                        className="w-20 !h-11"
                         aria-label={`Quantity for ${item.product.title}`}
                       />
 
@@ -601,6 +610,7 @@ const CartPage = () => {
                         type="text"
                         danger
                         icon={<Trash2 size={16} />}
+                        className="!h-11 !w-11"
                         aria-label={`Remove ${item.product.title}`}
                         onClick={() =>
                           dispatch(removeFromCart(item.product.id))
@@ -1176,7 +1186,18 @@ const CartPage = () => {
             </Card>
           </div>
 
-          <aside className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
+          <aside className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_30px_70px_-45px_rgba(79,70,229,0.45)] lg:sticky lg:top-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 h-40 w-40 overflow-hidden [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_72%)]"
+            >
+              <DotPattern
+                width={16}
+                height={16}
+                cr={1}
+                className="text-indigo-500 opacity-[0.14]"
+              />
+            </div>
             <BorderBeam
               size={240}
               duration={9}
@@ -1361,13 +1382,13 @@ const CartPage = () => {
                           event.preventDefault()
                           handleApplyPromo()
                         }}
-                        className="!rounded-xl"
+                        className="!h-11 !rounded-xl"
                       />
                       <motion.div whileTap={{ scale: 0.96 }}>
                         <Button
                           type="primary"
                           onClick={handleApplyPromo}
-                          className="!h-8 !rounded-xl !font-semibold"
+                          className="!h-11 !rounded-xl !px-4 !font-semibold"
                         >
                           Apply
                         </Button>

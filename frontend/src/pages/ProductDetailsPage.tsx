@@ -31,6 +31,7 @@ import {
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ProductImageZoom from '../components/ProductImageZoom'
+import { DotPattern } from '@/components/ui/dot-pattern'
 import { ShimmerButton } from '../components/ui/shimmer-button'
 import {
   useCreateProductReviewMutation,
@@ -862,23 +863,37 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
     <div className="space-y-6">
       <Link
         to="/"
-        className="inline-flex text-sm font-medium text-indigo-600 hover:text-indigo-700"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
       >
         ← Back to Shop
       </Link>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch">
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
         >
-          <ProductImageZoom
-            src={product.image}
-            alt={product.title}
-            category={product.category}
-            stock={product.stock}
-          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 overflow-hidden rounded-[2rem]"
+          >
+            <DotPattern
+              width={24}
+              height={24}
+              cr={1}
+              className="text-indigo-400 opacity-[0.18] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+            />
+          </div>
+          <div className="relative z-10">
+            <ProductImageZoom
+              src={product.image}
+              alt={product.title}
+              category={product.category}
+              stock={product.stock}
+            />
+          </div>
         </motion.div>
 
         <motion.div
@@ -1017,14 +1032,14 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           )}
 
           <div className="mt-auto flex flex-wrap gap-2 pt-6 text-[11px] font-semibold text-slate-500">
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1">
-              <Lock size={12} /> Secure checkout
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-emerald-200 hover:text-emerald-700">
+              <Lock size={12} className="text-emerald-500" /> Secure checkout
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1">
-              <Truck size={12} /> Tracked delivery
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-indigo-200 hover:text-indigo-700">
+              <Truck size={12} className="text-indigo-500" /> Tracked delivery
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1">
-              <RotateCcw size={12} /> 30-day returns
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-sky-200 hover:text-sky-700">
+              <RotateCcw size={12} className="text-sky-500" /> 30-day returns
             </span>
           </div>
         </motion.div>

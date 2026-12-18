@@ -1,4 +1,5 @@
 import {
+  ArrowUp,
   ChevronRight,
   Clock,
   Mail,
@@ -32,16 +33,28 @@ const Footer = () => {
     { label: 'Contact', to: '/contact' },
   ]
 
-  return (
-    <footer className="relative bg-slate-950 text-slate-300">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+  const scrollToTop = () =>
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    })
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+  return (
+    <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-36 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link
               to="/"
-              className="group inline-flex items-center gap-2 text-lg font-bold text-white"
+              className="group inline-flex min-h-11 items-center gap-2 text-lg font-bold text-white"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-900/40 transition-transform duration-300 group-hover:scale-105">
                 <Store size={20} />
@@ -59,7 +72,11 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-white">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+              />
               Quick Links
             </h2>
             <ul className="mt-4 space-y-2 text-sm">
@@ -78,7 +95,11 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-white">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+              />
               Categories
             </h2>
             {categories.length === 0 ? (
@@ -122,17 +143,37 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-white">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400"
+              />
               Customer Support
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
-              <li className="flex items-center gap-2">
-                <Mail size={16} className="shrink-0 text-indigo-400" />
-                support@shopease.com
+              <li>
+                <a
+                  href="mailto:support@shopease.com"
+                  className="group flex items-center gap-2 transition-colors hover:text-indigo-300"
+                >
+                  <Mail
+                    size={16}
+                    className="shrink-0 text-indigo-400 transition-transform duration-300 group-hover:-translate-y-0.5"
+                  />
+                  support@shopease.com
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone size={16} className="shrink-0 text-indigo-400" />
-                +1 (555) 123-4567
+              <li>
+                <a
+                  href="tel:+15551234567"
+                  className="group flex items-center gap-2 transition-colors hover:text-indigo-300"
+                >
+                  <Phone
+                    size={16}
+                    className="shrink-0 text-indigo-400 transition-transform duration-300 group-hover:-rotate-6"
+                  />
+                  +1 (555) 123-4567
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <Clock
@@ -146,13 +187,27 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">© 2026 ShopEase</p>
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-slate-500">© 2026 ShopEase</p>
+            <span aria-hidden="true" className="h-3 w-px bg-slate-800" />
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition-colors hover:text-indigo-300"
+            >
+              Back to top
+              <ArrowUp
+                size={13}
+                className="transition-transform duration-300 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {paymentBadges.map((badge) => (
               <span
                 key={badge}
-                className="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-400"
+                className="cursor-default rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 hover:border-indigo-500/60 hover:text-indigo-300"
               >
                 {badge}
               </span>
