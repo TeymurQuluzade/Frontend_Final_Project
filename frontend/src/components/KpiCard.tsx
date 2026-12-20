@@ -31,12 +31,12 @@ const KpiCard = ({
   >
     <Card
       variant="outlined"
-      className="glass-card h-full !border-white/70 shadow-sm"
+      className="glass-card h-full !border-white/70 shadow-sm dark:!border-slate-700/70"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="truncate text-sm text-slate-500">{label}</p>
-          <p className="mt-1 flex items-baseline gap-0.5 text-2xl font-bold tracking-tight tabular-nums text-[#1c1917] sm:text-3xl">
+          <p className="truncate text-sm text-slate-500 dark:text-slate-400">{label}</p>
+          <p className="mt-1 flex items-baseline gap-0.5 text-2xl font-bold tracking-tight tabular-nums text-ink sm:text-3xl">
             {prefix && <span className="text-xl">{prefix}</span>}
             <NumberTicker
               value={value}

@@ -9,15 +9,18 @@ import {
   LogOut,
   Mail,
   Menu as MenuIcon,
+  Moon,
   Package,
   ShoppingCart,
   Store,
+  Sun,
   User as UserIcon,
   UserPlus,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext'
 import {
   apiSlice,
   useGetMyContactMessagesQuery,
@@ -26,11 +29,99 @@ import {
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { logout } from '../store/slices/authSlice'
 
+interface ThemeToggleProps {
+  withLabel?: boolean
+}
+
+const ThemeToggle = ({ withLabel = false }: ThemeToggleProps) => {
+  const { isDark, toggleTheme } = useTheme()
+  const shouldReduceMotion = useReducedMotion()
+
+  if (withLabel) {
+    return (
+      <motion.button
+        type="button"
+        onClick={toggleTheme}
+        whileTap={{ scale: 0.97 }}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-pressed={isDark}
+        className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors hover:bg-surface"
+      >
+        <motion.span
+          key={isDark ? 'sun' : 'moon'}
+          initial={shouldReduceMotion ? false : { rotate: -90, scale: 0.6, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 420, damping: 18 }
+          }
+          className="inline-flex h-[18px] w-[18px] items-center justify-center text-orange-600 dark:text-amber-300"
+        >
+          {isDark ? <Sun size={18} /> : <Moon size={18} />}
+        </motion.span>
+        <span className="flex-1">{isDark ? 'Light mode' : 'Dark mode'}</span>
+        <motion.span
+          aria-hidden="true"
+          className={`relative inline-flex h-6 w-11 items-center rounded-full border px-0.5 transition-colors ${
+            isDark
+              ? 'border-orange-500/60 bg-orange-500/25'
+              : 'border-line bg-surface'
+          }`}
+        >
+          <motion.span
+            animate={{ x: isDark ? 20 : 0 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { type: 'spring', stiffness: 520, damping: 30 }
+            }
+            className={`h-[18px] w-[18px] rounded-full shadow-sm ${
+              isDark ? 'bg-amber-300' : 'bg-orange-600'
+            }`}
+          />
+        </motion.span>
+      </motion.button>
+    )
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={toggleTheme}
+      whileTap={{ scale: 0.88, rotate: -12 }}
+      whileHover={{ scale: 1.06 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-pressed={isDark}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:border-orange-300 hover:text-orange-600 dark:hover:border-orange-800 dark:hover:text-orange-400"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isDark ? 'sun' : 'moon'}
+          initial={shouldReduceMotion ? false : { rotate: -90, scale: 0.6, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          exit={
+            shouldReduceMotion
+              ? undefined
+              : { rotate: 90, scale: 0.6, opacity: 0 }
+          }
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="inline-flex"
+        >
+          {isDark ? <Sun size={18} /> : <Moon size={18} />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
+  )
+}
+
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
     isActive
-      ? 'bg-orange-50 text-orange-700'
-      : 'text-slate-700 hover:bg-[#f3efe8]'
+      ? 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-400'
+      : 'text-slate-700 dark:text-slate-200 hover:bg-surface'
   }`
 
 interface PressableProps {
@@ -63,11 +154,11 @@ const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => {
     <NavLink
       to={to}
       end={end}
-      className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-[#1c1917]"
+      className="group relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 transition-colors hover:text-ink"
     >
       {({ isActive }) => (
         <>
-          <span className={isActive ? 'text-orange-700' : undefined}>
+          <span className={isActive ? 'text-orange-700 dark:text-orange-400' : undefined}>
             {label}
           </span>
           {count > 0 && (
@@ -97,6 +188,7 @@ const DesktopNavLink = ({ to, label, end, count = 0 }: DesktopNavLinkProps) => {
 const Navbar = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const { isDark } = useTheme()
   const user = useAppSelector((state) => state.auth.user)
   const [logoutRequest] = useLogoutMutation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -184,16 +276,24 @@ const Navbar = () => {
       <motion.header
         initial={false}
         animate={{
-          backgroundColor: scrolled
-            ? 'rgba(255, 255, 255, 0.74)'
-            : 'rgba(255, 255, 255, 0.9)',
-          boxShadow: scrolled
-            ? '0 18px 44px -34px rgba(28, 25, 23, 0.55), 0 1px 0 rgba(194, 65, 12, 0.08)'
-            : '0 1px 2px rgba(28, 25, 23, 0.04)',
+          backgroundColor: isDark
+            ? scrolled
+              ? 'rgba(2, 6, 23, 0.82)'
+              : 'rgba(2, 6, 23, 0.9)'
+            : scrolled
+              ? 'rgba(255, 255, 255, 0.74)'
+              : 'rgba(255, 255, 255, 0.9)',
+          boxShadow: isDark
+            ? scrolled
+              ? '0 18px 44px -34px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(251, 146, 60, 0.12)'
+              : '0 1px 2px rgba(0, 0, 0, 0.4)'
+            : scrolled
+              ? '0 18px 44px -34px rgba(28, 25, 23, 0.55), 0 1px 0 rgba(194, 65, 12, 0.08)'
+              : '0 1px 2px rgba(28, 25, 23, 0.04)',
         }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
         className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${
-          scrolled ? 'border-orange-100' : 'border-[#e7e2da]/60'
+          scrolled ? 'border-orange-100 dark:border-orange-900/60' : 'border-line/60'
         }`}
       >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-orange-400/40 to-transparent" />
@@ -201,7 +301,7 @@ const Navbar = () => {
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="group flex min-h-11 shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-[#1c1917]"
+            className="group flex min-h-11 shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-ink"
           >
             <motion.span
               whileHover={{ rotate: -8, scale: 1.06 }}
@@ -211,7 +311,7 @@ const Navbar = () => {
             >
               <Store size={18} />
             </motion.span>
-            <span className="bg-gradient-to-r from-[#1c1917] to-slate-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-ink to-slate-600 bg-clip-text text-transparent dark:from-slate-100 dark:to-slate-300">
               ShopEase
             </span>
           </Link>
@@ -242,6 +342,10 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <div className="hidden md:inline-flex">
+              <ThemeToggle />
+            </div>
+
             {user && !isShop && (
               <Link to="/orders" aria-label="My orders" className="md:hidden">
                 <Pressable>
@@ -262,7 +366,7 @@ const Navbar = () => {
                   whileTap={{ scale: 0.9 }}
                   whileHover={{ scale: 1.06 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-colors group-hover:bg-orange-50 group-hover:text-orange-700"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 dark:text-slate-200 transition-colors group-hover:bg-orange-50 dark:group-hover:bg-orange-950/40 group-hover:text-orange-700 dark:group-hover:text-orange-400"
                 >
                   <ShoppingCart size={20} />
                 </motion.span>
@@ -338,7 +442,7 @@ const Navbar = () => {
 
       <Drawer
         title={
-          <span className="flex items-center gap-2 text-[#1c1917]">
+          <span className="flex items-center gap-2 text-ink">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-600 to-amber-600 text-white">
               <Store size={16} />
             </span>
@@ -440,13 +544,17 @@ const Navbar = () => {
             </NavLink>
           )}
 
-          <div className="my-2 border-t border-[#e7e2da]" />
+          <div className="my-2 border-t border-line" />
+
+          <ThemeToggle withLabel />
+
+          <div className="my-2 border-t border-line" />
 
           {user ? (
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-600 dark:text-red-400 transition-colors hover:bg-red-50 dark:hover:bg-red-950/40"
             >
               <LogOut size={18} />
               <span className="flex-1">Logout</span>

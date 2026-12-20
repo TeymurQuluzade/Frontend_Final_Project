@@ -312,7 +312,7 @@ const PhoneInputField = ({
         <p
           id={messageId}
           role="alert"
-          className="mt-1.5 text-xs font-medium text-red-600"
+          className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
         >
           {validation.message}
         </p>
@@ -322,7 +322,7 @@ const PhoneInputField = ({
         <p
           id={messageId}
           role="status"
-          className="mt-1.5 text-xs font-medium text-emerald-700"
+          className="mt-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
         >
           Valid number ·{' '}
           <span className="tabular-nums">{validation.formatted}</span>

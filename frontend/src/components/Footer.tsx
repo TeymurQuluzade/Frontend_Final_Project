@@ -103,7 +103,7 @@ const Footer = () => {
               Categories
             </h2>
             {categories.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">
+              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
                 Categories are loading…
               </p>
             ) : (
@@ -188,7 +188,7 @@ const Footer = () => {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <p className="text-xs text-slate-500">© 2026 ShopEase</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">© 2026 ShopEase</p>
             <span aria-hidden="true" className="h-3 w-px bg-slate-800" />
             <button
               type="button"

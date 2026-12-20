@@ -73,7 +73,7 @@ const storeHighlights = [
     eyebrow: 'Delivery',
     title: 'Free Express Shipping',
     description: 'On orders over $75 — fast, tracked delivery nationwide.',
-    accent: 'text-orange-600',
+    accent: 'text-orange-600 dark:text-orange-400',
     tint: 'from-orange-500/15 to-orange-500/5',
     halo: 'bg-orange-500/10',
     span: 'sm:col-span-2 lg:col-span-2 lg:row-span-2',
@@ -86,7 +86,7 @@ const storeHighlights = [
     title: '30-Day Easy Returns',
     description:
       'Changed your mind? Send it back within 30 days — no questions asked.',
-    accent: 'text-emerald-600',
+    accent: 'text-emerald-600 dark:text-emerald-400',
     tint: 'from-emerald-500/15 to-emerald-500/5',
     halo: 'bg-emerald-500/10',
     span: 'sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2',
@@ -98,7 +98,7 @@ const storeHighlights = [
     eyebrow: 'Support',
     title: '24/7 Customer Support',
     description: 'Real people, around the clock.',
-    accent: 'text-amber-600',
+    accent: 'text-amber-600 dark:text-amber-400',
     tint: 'from-amber-500/15 to-amber-500/5',
     halo: 'bg-amber-500/10',
     span: 'sm:col-span-1 lg:col-span-1',
@@ -110,7 +110,7 @@ const storeHighlights = [
     eyebrow: 'Security',
     title: '100% Secure Checkout',
     description: 'Encrypted payments, protected data.',
-    accent: 'text-sky-600',
+    accent: 'text-sky-600 dark:text-sky-400',
     tint: 'from-sky-500/15 to-sky-500/5',
     halo: 'bg-sky-500/10',
     span: 'sm:col-span-1 lg:col-span-1',
@@ -455,7 +455,7 @@ const HomePage = () => {
                 <Button
                   type="primary"
                   size="large"
-                  className="!h-12 !rounded-xl !bg-[#f3efe8] !px-6 !font-bold !text-orange-700 !shadow-xl !shadow-orange-950/30 hover:!bg-orange-50"
+                  className="!h-12 !rounded-xl !bg-surface !px-6 !font-bold !text-orange-700 dark:text-orange-400 !shadow-xl !shadow-orange-950/30 hover:!bg-orange-50 dark:bg-orange-950/40"
                   onClick={() =>
                     catalogRef.current?.scrollIntoView({
                       behavior: 'smooth',
@@ -600,7 +600,7 @@ const HomePage = () => {
               <motion.div
                 animate={shouldReduceMotion ? undefined : { y: [0, -8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -left-5 top-16 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-[#1c1917] shadow-xl backdrop-blur sm:block"
+                className="absolute -left-5 top-16 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-ink shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:block"
               >
                 <p className="flex items-center gap-1.5 text-xs font-bold">
                   <ShieldCheck size={14} className="text-emerald-500" />
@@ -611,7 +611,7 @@ const HomePage = () => {
               <motion.div
                 animate={shouldReduceMotion ? undefined : { y: [0, 9, 0] }}
                 transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -right-4 bottom-20 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-[#1c1917] shadow-xl backdrop-blur sm:block"
+                className="absolute -right-4 bottom-20 hidden rounded-2xl border border-white/20 bg-white/90 px-3 py-2 text-ink shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:block"
               >
                 <p className="flex items-center gap-1.5 text-xs font-bold">
                   <Truck size={14} className="text-orange-500" />
@@ -630,10 +630,10 @@ const HomePage = () => {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         aria-label="ShopEase guarantees and curated categories"
-        className="relative overflow-hidden rounded-2xl border border-[#e7e2da] bg-white/85 py-2.5 shadow-sm backdrop-blur"
+        className="relative overflow-hidden rounded-2xl border border-line bg-white/85 py-2.5 shadow-sm backdrop-blur dark:bg-surface/85"
       >
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent dark:from-surface" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent dark:from-surface" />
         <Marquee
           pauseOnHover
           repeat={3}
@@ -642,7 +642,7 @@ const HomePage = () => {
           {tickerItems.map((item, index) => (
             <span
               key={`${item}-${index}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500"
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500" />
               {item}
@@ -666,7 +666,7 @@ const HomePage = () => {
                 key={highlight.title}
                 variants={revealItem}
                 whileHover={{ y: -4 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl ${highlight.span}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl ${highlight.span}`}
               >
                 <div
                   className={`pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full ${highlight.halo} blur-3xl transition-transform duration-500 group-hover:scale-110`}
@@ -696,27 +696,27 @@ const HomePage = () => {
                     <Icon size={22} />
                   </span>
                   <span
-                    className={`rounded-full border border-[#e7e2da]/80 bg-[#faf8f5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${highlight.accent}`}
+                    className={`rounded-full border border-line/80 bg-canvas px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${highlight.accent}`}
                   >
                     {highlight.eyebrow}
                   </span>
                 </div>
 
                 <div className="relative mt-6">
-                  <p className="text-lg font-bold tracking-tight text-[#1c1917] sm:text-xl">
+                  <p className="text-lg font-bold tracking-tight text-ink sm:text-xl">
                     {highlight.title}
                   </p>
-                  <p className="mt-1.5 max-w-xs text-sm leading-6 text-slate-600">
+                  <p className="mt-1.5 max-w-xs text-sm leading-6 text-slate-600 dark:text-slate-300">
                     {highlight.description}
                   </p>
 
                   {highlight.kind === 'feature' && (
-                    <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-1 text-orange-600">
+                    <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-orange-950/40 px-2.5 py-1 text-orange-600 dark:text-orange-400">
                         <Zap size={12} />
                         {highlight.footnote}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3efe8] px-2.5 py-1 tabular-nums">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 tabular-nums">
                         Free over $75
                       </span>
                     </div>
@@ -724,10 +724,10 @@ const HomePage = () => {
 
                   {highlight.kind === 'tall' && (
                     <div className="mt-5 flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold tabular-nums text-emerald-600">
+                      <span className="text-4xl font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
                         30
                       </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                         day window
                       </span>
                     </div>
@@ -750,23 +750,23 @@ const HomePage = () => {
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
                 Curated departments
               </p>
               <h2
                 id="shop-by-category"
-                className="mt-1 text-2xl font-extrabold tracking-tight text-[#1c1917] sm:text-3xl"
+                className="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"
               >
                 Shop by category
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Jump straight into the department you came for.
               </p>
             </div>
             <button
               type="button"
               onClick={() => handleCategorySelect('All')}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-4 text-sm font-semibold text-orange-600 transition-colors hover:border-orange-200 hover:bg-orange-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-orange-600 dark:text-orange-400 transition-colors hover:border-orange-200 dark:hover:border-orange-900/60 hover:bg-orange-50 dark:hover:bg-orange-950/40"
             >
               View all products
               <ArrowRight size={15} />
@@ -783,7 +783,7 @@ const HomePage = () => {
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 26 }}
                 aria-label={`Shop ${tile.name}, ${tile.count} item${tile.count === 1 ? '' : 's'}`}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#e7e2da] bg-[#1c1917] text-left shadow-sm transition-shadow duration-300 hover:shadow-xl sm:aspect-[4/5] sm:rounded-2xl"
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-[#1c1917] text-left shadow-sm transition-shadow duration-300 hover:shadow-xl sm:aspect-[4/5] sm:rounded-2xl"
               >
                 {tile.cover && (
                   <img
@@ -829,14 +829,14 @@ const HomePage = () => {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           aria-labelledby="editors-spotlight"
-          className="relative overflow-hidden rounded-[2rem] border border-[#e7e2da] bg-[#f3efe8] shadow-[0_40px_90px_-60px_rgba(194,65,12,0.55)]"
+          className="relative overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_40px_90px_-60px_rgba(194,65,12,0.55)]"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl"
           />
           <div className="relative grid lg:grid-cols-[1.08fr_0.92fr]">
-            <div className="group relative order-1 min-h-[17rem] overflow-hidden bg-[#f3efe8] lg:order-2 lg:min-h-[26rem]">
+            <div className="group relative order-1 min-h-[17rem] overflow-hidden bg-surface lg:order-2 lg:min-h-[26rem]">
               <img
                 src={editorPick.image}
                 alt={editorPick.title}
@@ -860,17 +860,17 @@ const HomePage = () => {
             </div>
 
             <div className="relative order-2 flex flex-col justify-center p-6 sm:p-8 lg:order-1 lg:p-10">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-orange-600">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
                 <Sparkles size={14} />
                 Editor&apos;s Spotlight
               </p>
               <h2
                 id="editors-spotlight"
-                className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1c1917] sm:text-4xl"
+                className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl"
               >
                 {editorPick.title}
               </h2>
-              <p className="mt-3 line-clamp-3 max-w-md text-sm leading-7 text-slate-600 sm:text-base">
+              <p className="mt-3 line-clamp-3 max-w-md text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
                 {editorPick.description}
               </p>
 
@@ -879,11 +879,11 @@ const HomePage = () => {
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
                     Price
                   </p>
-                  <p className="mt-1 text-3xl font-extrabold tabular-nums text-[#1c1917]">
+                  <p className="mt-1 text-3xl font-extrabold tabular-nums text-ink">
                     ${editorPick.price.toFixed(2)}
                   </p>
                 </div>
-                <div className="h-10 w-px bg-[#e7e2da]" aria-hidden="true" />
+                <div className="h-10 w-px bg-line" aria-hidden="true" />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
                     Stock
@@ -891,8 +891,8 @@ const HomePage = () => {
                   <p
                     className={`mt-1 text-sm font-bold tabular-nums ${
                       editorPick.stock <= 3
-                        ? 'text-rose-600'
-                        : 'text-emerald-600'
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-emerald-600 dark:text-emerald-400'
                     }`}
                   >
                     {editorPick.stock} available
@@ -916,7 +916,7 @@ const HomePage = () => {
                 <button
                   type="button"
                   onClick={() => handleCategorySelect(editorPick.category)}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-[#f3efe8] hover:text-[#1c1917]"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-600 dark:text-slate-300 transition-colors hover:bg-surface hover:text-ink"
                 >
                   More in {editorPick.category}
                 </button>
@@ -956,7 +956,7 @@ const HomePage = () => {
                     className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                       isActive
                         ? 'text-white'
-                        : 'text-slate-600 hover:text-[#1c1917]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-ink'
                     }`}
                   >
                     {isActive && (
@@ -980,7 +980,7 @@ const HomePage = () => {
           <div className="flex flex-col gap-4 border-t border-white/60 pt-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Price
                 </span>
                 <InputNumber
@@ -1006,7 +1006,7 @@ const HomePage = () => {
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+              <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
                 <Switch
                   checked={inStockOnly}
                   onChange={setInStockOnly}
@@ -1016,7 +1016,7 @@ const HomePage = () => {
               </label>
 
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Sort By
                 </span>
                 <Select<SortOption>
@@ -1027,7 +1027,7 @@ const HomePage = () => {
                 />
               </div>
 
-              <div className="relative inline-flex items-center rounded-full border border-[#e7e2da] bg-[#f3efe8]/80 p-1">
+              <div className="relative inline-flex items-center rounded-full border border-line bg-surface/80 p-1">
                 {(['grid', 'list'] as ViewMode[]).map((mode) => {
                   const isActive = viewMode === mode
 
@@ -1040,7 +1040,7 @@ const HomePage = () => {
                       className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                         isActive
                           ? 'text-white'
-                          : 'text-slate-600 hover:text-[#1c1917]'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-ink'
                       }`}
                       aria-pressed={isActive}
                     >
@@ -1075,7 +1075,7 @@ const HomePage = () => {
                   Reset Filters
                 </Button>
               )}
-              <span className="text-sm font-semibold text-slate-600">
+              <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
                 {isLoading
                   ? 'Loading products...'
                   : `Showing ${products.length} product${
@@ -1088,16 +1088,16 @@ const HomePage = () => {
 
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#1c1917] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
               Product <span className="text-gradient">catalog</span>
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {selectedCategory === 'All'
                 ? 'Browse our full collection.'
                 : `Browsing ${selectedCategory}.`}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-100 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/40 px-3 py-1 text-xs font-semibold text-orange-600 dark:text-orange-400">
             <Sparkles size={13} />
             {viewMode === 'grid' ? 'Gallery view' : 'Editorial showcase'}
           </span>
@@ -1111,11 +1111,11 @@ const HomePage = () => {
             description="Please make sure the API server is running and try again."
           />
         ) : isLoading ? (
-          <div className="flex justify-center rounded-3xl border border-[#e7e2da] bg-[#f3efe8] py-24">
+          <div className="flex justify-center rounded-3xl border border-line bg-surface py-24">
             <Spin size="large" />
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-[#f3efe8] py-16">
+          <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-surface py-16">
             <Empty
               description={
                 hasActiveFilters
@@ -1153,13 +1153,13 @@ const HomePage = () => {
                       delay: Math.min(index * 0.05, 0.35),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col overflow-hidden rounded-xl border border-[#e7e2da]/70 bg-[#f3efe8] shadow-[0_10px_30px_-20px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 hover:shadow-[0_34px_70px_-30px_rgba(194,65,12,0.5)] sm:rounded-2xl"
+                    className="group relative flex flex-col overflow-hidden rounded-xl border border-line/70 bg-surface shadow-[0_10px_30px_-20px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 dark:hover:border-orange-900/60 hover:shadow-[0_34px_70px_-30px_rgba(194,65,12,0.5)] sm:rounded-2xl"
                   >
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     />
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#f3efe8]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                       <Link
                         to={`/products/${product.id}`}
                         className="block h-full w-full"
@@ -1192,7 +1192,7 @@ const HomePage = () => {
                               : `Save ${product.title} to wishlist`
                           }
                           aria-pressed={wishlistIds.includes(product.id)}
-                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8] sm:right-3 sm:top-3 sm:h-11 sm:w-11"
+                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-300 shadow-lg backdrop-blur transition-colors hover:bg-surface sm:right-3 sm:top-3 sm:h-11 sm:w-11"
                         >
                           <motion.span
                             key={
@@ -1226,7 +1226,7 @@ const HomePage = () => {
                         whileTap={{ scale: 0.9 }}
                         whileHover={{ scale: 1.08 }}
                         onClick={() => openQuickView(product)}
-                        className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-orange-600 hover:text-white sm:bottom-auto sm:right-3 sm:top-[4.75rem] sm:h-11 sm:w-11 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
+                        className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-700 dark:bg-slate-900/90 dark:text-slate-200 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-orange-600 hover:text-white sm:bottom-auto sm:right-3 sm:top-[4.75rem] sm:h-11 sm:w-11 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
                         aria-label={`Quick view ${product.title}`}
                       >
                         <Eye size={16} />
@@ -1259,7 +1259,7 @@ const HomePage = () => {
                         <p className="truncate text-[11px] font-semibold text-slate-400 sm:text-xs">
                           Sold by {product.owner?.name || 'ShopEase Official'}
                         </p>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-[11px] font-bold text-amber-600 sm:px-2 sm:text-xs">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 sm:px-2 sm:text-xs">
                           <Star size={11} className="fill-amber-400 text-amber-400" />
                           {(product.averageRating || 0).toFixed(1)}
                         </span>
@@ -1267,7 +1267,7 @@ const HomePage = () => {
 
                       <Link
                         to={`/products/${product.id}`}
-                        className="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-[#1c1917] transition-colors hover:text-orange-600 sm:mt-2 sm:text-sm"
+                        className="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-ink transition-colors hover:text-orange-600 dark:hover:text-orange-400 sm:mt-2 sm:text-sm"
                       >
                         {product.title}
                       </Link>
@@ -1279,12 +1279,12 @@ const HomePage = () => {
                           value={product.averageRating || 0}
                           style={{ fontSize: 13 }}
                         />
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           ({product.reviewCount || 0})
                         </span>
                       </div>
 
-                      <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-slate-500 sm:mt-2 sm:line-clamp-2 sm:text-xs sm:leading-5">
+                      <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-slate-500 dark:text-slate-400 sm:mt-2 sm:line-clamp-2 sm:text-xs sm:leading-5">
                         {product.description}
                       </p>
 
@@ -1333,7 +1333,7 @@ const HomePage = () => {
                           </Button>
                         </motion.div>
                         {isShop && (
-                          <p className="mt-2 text-center text-xs font-medium text-amber-600">
+                          <p className="mt-2 text-center text-xs font-medium text-amber-600 dark:text-amber-400">
                             Shop accounts cannot order
                           </p>
                         )}
@@ -1363,13 +1363,13 @@ const HomePage = () => {
                       delay: Math.min(index * 0.05, 0.3),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-[#e7e2da]/70 bg-[#f3efe8] p-4 shadow-[0_10px_30px_-22px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 hover:shadow-[0_34px_70px_-32px_rgba(194,65,12,0.45)] sm:flex-row sm:p-5"
+                    className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-line/70 bg-surface p-4 shadow-[0_10px_30px_-22px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 dark:hover:border-orange-900/60 hover:shadow-[0_34px_70px_-32px_rgba(194,65,12,0.45)] sm:flex-row sm:p-5"
                   >
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     />
-                    <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-2xl bg-[#f3efe8] sm:h-44 sm:w-60">
+                    <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-2xl bg-surface sm:h-44 sm:w-60">
                       <Link
                         to={`/products/${product.id}`}
                         className="block h-full w-full"
@@ -1401,7 +1401,7 @@ const HomePage = () => {
                               : `Save ${product.title} to wishlist`
                           }
                           aria-pressed={wishlistIds.includes(product.id)}
-                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8] sm:right-3 sm:top-3 sm:h-11 sm:w-11"
+                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-300 shadow-lg backdrop-blur transition-colors hover:bg-surface sm:right-3 sm:top-3 sm:h-11 sm:w-11"
                         >
                           <motion.span
                             key={
@@ -1454,7 +1454,7 @@ const HomePage = () => {
                           </p>
                           <Link
                             to={`/products/${product.id}`}
-                            className="mt-1 line-clamp-1 text-lg font-extrabold tracking-tight text-[#1c1917] transition-colors hover:text-orange-600"
+                            className="mt-1 line-clamp-1 text-lg font-extrabold tracking-tight text-ink transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                           >
                             {product.title}
                           </Link>
@@ -1465,7 +1465,7 @@ const HomePage = () => {
                               value={product.averageRating || 0}
                               style={{ fontSize: 14 }}
                             />
-                            <span className="text-xs font-semibold text-slate-600">
+                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                               {(product.averageRating || 0).toFixed(1)}
                             </span>
                             <span className="text-xs text-slate-400">
@@ -1495,16 +1495,16 @@ const HomePage = () => {
                         </div>
                       </div>
 
-                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">
+                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                         {product.description}
                       </p>
 
                       <div className="mt-4">
-                        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                        <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                           <span>Stock availability</span>
                           <span>{product.stock} units</span>
                         </div>
-                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#f3efe8]">
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface">
                           <motion.div
                             initial={{ width: 0 }}
                             whileInView={{
@@ -1543,13 +1543,13 @@ const HomePage = () => {
                         </motion.div>
                         <Link
                           to={`/products/${product.id}`}
-                          className="inline-flex items-center gap-1 px-2 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700"
+                          className="inline-flex items-center gap-1 px-2 text-sm font-semibold text-orange-600 dark:text-orange-400 transition-colors hover:text-orange-700 dark:hover:text-orange-400"
                         >
                           Details
                           <ArrowRight size={14} />
                         </Link>
                         {isShop && (
-                          <p className="text-xs font-medium text-amber-600">
+                          <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
                             Shop accounts cannot order
                           </p>
                         )}
@@ -1580,7 +1580,7 @@ const HomePage = () => {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="grid gap-0 md:grid-cols-[1.02fr_1fr]"
           >
-            <div className="relative min-h-64 overflow-hidden rounded-t-2xl bg-[#f3efe8] md:rounded-l-2xl md:rounded-tr-none">
+            <div className="relative min-h-64 overflow-hidden rounded-t-2xl bg-surface md:rounded-l-2xl md:rounded-tr-none">
               <img
                 src={quickViewProduct.image}
                 alt={quickViewProduct.title}
@@ -1604,7 +1604,7 @@ const HomePage = () => {
                 Sold by{' '}
                 {quickViewProduct.owner?.name || 'ShopEase Official'}
               </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#1c1917]">
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink">
                 {quickViewProduct.title}
               </h2>
 
@@ -1615,10 +1615,10 @@ const HomePage = () => {
                   value={quickViewProduct.averageRating || 0}
                   style={{ fontSize: 16 }}
                 />
-                <span className="text-sm font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                   {(quickViewProduct.averageRating || 0).toFixed(1)}
                 </span>
-                <span className="text-sm text-slate-500">
+                <span className="text-sm text-slate-500 dark:text-slate-400">
                   ({quickViewProduct.reviewCount || 0} reviews)
                 </span>
               </div>
@@ -1627,12 +1627,12 @@ const HomePage = () => {
                 ${quickViewProduct.price.toFixed(2)}
               </p>
 
-              <p className="mt-3 max-h-36 overflow-y-auto whitespace-pre-line text-sm leading-6 text-slate-600">
+              <p className="mt-3 max-h-36 overflow-y-auto whitespace-pre-line text-sm leading-6 text-slate-600 dark:text-slate-300">
                 {quickViewProduct.description}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                <span className="font-semibold text-slate-700">Stock:</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">Stock:</span>
                 {quickViewProduct.stock > 0 ? (
                   <Tag color={quickViewProduct.stock <= 3 ? 'orange' : 'green'}>
                     {quickViewProduct.stock} available
@@ -1643,10 +1643,10 @@ const HomePage = () => {
               </div>
 
               <div className="mt-5 flex items-center gap-3">
-                <span className="text-sm font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Quantity
                 </span>
-                <div className="inline-flex items-center overflow-hidden rounded-xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm">
+                <div className="inline-flex items-center overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
                   <motion.button
                     type="button"
                     whileTap={{ scale: 0.88 }}
@@ -1654,12 +1654,12 @@ const HomePage = () => {
                       setQuickViewQty((value) => Math.max(1, value - 1))
                     }
                     disabled={quickViewQty <= 1}
-                    className="flex h-11 w-11 items-center justify-center text-slate-600 transition-colors hover:bg-[#faf8f5] disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center text-slate-600 dark:text-slate-300 transition-colors hover:bg-canvas disabled:opacity-40"
                     aria-label="Decrease quantity"
                   >
                     <Minus size={14} />
                   </motion.button>
-                  <span className="w-10 text-center text-sm font-bold text-[#1c1917]">
+                  <span className="w-10 text-center text-sm font-bold text-ink">
                     {quickViewQty}
                   </span>
                   <motion.button
@@ -1674,7 +1674,7 @@ const HomePage = () => {
                       )
                     }
                     disabled={quickViewQty >= Math.max(1, quickViewProduct.stock)}
-                    className="flex h-11 w-11 items-center justify-center text-slate-600 transition-colors hover:bg-[#faf8f5] disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center text-slate-600 dark:text-slate-300 transition-colors hover:bg-canvas disabled:opacity-40"
                     aria-label="Increase quantity"
                   >
                     <Plus size={14} />
@@ -1705,7 +1705,7 @@ const HomePage = () => {
                 <Link
                   to={`/products/${quickViewProduct.id}`}
                   onClick={closeQuickView}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#e7e2da] px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors hover:border-orange-300 dark:hover:border-orange-800 hover:bg-orange-50 dark:hover:bg-orange-950/40 hover:text-orange-700 dark:hover:text-orange-400"
                 >
                   View Full Details
                   <ArrowRight size={14} />
@@ -1713,7 +1713,7 @@ const HomePage = () => {
               </div>
 
               {isShop && (
-                <p className="mt-2 text-xs font-medium text-amber-600">
+                <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
                   Shop accounts cannot order
                 </p>
               )}

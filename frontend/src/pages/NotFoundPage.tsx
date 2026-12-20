@@ -4,7 +4,7 @@ import { Compass, Home } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const NotFoundPage = () => (
-  <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden rounded-3xl border border-[#e7e2da] bg-[#f3efe8] px-4 py-16">
+  <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden rounded-3xl border border-line bg-surface px-4 py-16">
     <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-orange-200/40 blur-3xl" />
     <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-rose-200/40 blur-3xl" />
 
@@ -36,11 +36,11 @@ const NotFoundPage = () => (
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.16, duration: 0.4 }}
-        className="mt-2 text-2xl font-bold tracking-tight text-[#1c1917]"
+        className="mt-2 text-2xl font-bold tracking-tight text-ink"
       >
         This page drifted off the map
       </motion.h1>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
         The link may be broken or the page may have moved. Let&apos;s get you
         back to the good stuff.
       </p>

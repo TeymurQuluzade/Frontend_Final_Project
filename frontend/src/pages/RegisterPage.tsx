@@ -34,7 +34,7 @@ const roleOptions: {
     description:
       'Browse products, place orders, track deliveries & write reviews.',
     icon: UserIcon,
-    accent: 'bg-orange-100 text-orange-600',
+    accent: 'bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400',
   },
   {
     value: 'shop',
@@ -42,7 +42,7 @@ const roleOptions: {
     description:
       'List your own products, manage customer orders & reply to reviews.',
     icon: Store,
-    accent: 'bg-amber-100 text-amber-600',
+    accent: 'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
   },
 ]
 
@@ -80,15 +80,15 @@ const RegisterPage = () => {
     <div className="mx-auto max-w-6xl py-6 sm:py-10">
       <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
         <div className="order-1 flex lg:order-2">
-          <div className="w-full rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-xl shadow-[#1c1917]/5 sm:p-8">
+          <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-xl shadow-[#1c1917]/5 sm:p-8">
             <div className="mb-7">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-lg shadow-orange-600/25">
                 <Store size={21} />
               </span>
-              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1c1917] sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                 Create an account
               </h1>
-              <p className="mt-1.5 text-sm text-slate-500">
+              <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
                 Choose how you want to use ShopEase, then set up your account.
               </p>
             </div>
@@ -106,7 +106,7 @@ const RegisterPage = () => {
               </Form.Item>
 
               <div className="mb-5">
-                <p className="mb-2 text-sm font-medium text-slate-700">
+                <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">
                   I want to join as
                 </p>
                 <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2">
@@ -122,8 +122,8 @@ const RegisterPage = () => {
                         aria-pressed={isSelected}
                         className={`flex h-full min-h-[144px] w-full flex-col items-start rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
                           isSelected
-                            ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-200'
-                            : 'border-[#e7e2da] bg-[#f3efe8] hover:border-orange-300 hover:bg-[#faf8f5]'
+                            ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/40 ring-2 ring-orange-200 dark:ring-orange-900/60'
+                            : 'border-line bg-surface hover:border-orange-300 dark:hover:border-orange-800 hover:bg-canvas'
                         }`}
                       >
                         <span
@@ -131,17 +131,17 @@ const RegisterPage = () => {
                         >
                           <Icon size={20} />
                         </span>
-                        <span className="mt-3 text-sm font-semibold text-[#1c1917]">
+                        <span className="mt-3 text-sm font-semibold text-ink">
                           {option.title}
                         </span>
-                        <span className="mt-1 text-xs leading-5 text-slate-500">
+                        <span className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                           {option.description}
                         </span>
                       </button>
                     )
                   })}
                 </div>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                   Account type is permanent and cannot be changed after
                   registration.
                 </p>
@@ -214,7 +214,7 @@ const RegisterPage = () => {
               </Form.Item>
 
               {isShop && (
-                <p className="mb-4 rounded-xl bg-orange-50 px-4 py-3 text-xs text-orange-700">
+                <p className="mb-4 rounded-xl bg-orange-50 dark:bg-orange-950/40 px-4 py-3 text-xs text-orange-700 dark:text-orange-400">
                   Your shop name will be shown as the seller on every product
                   you publish.
                 </p>
@@ -234,16 +234,16 @@ const RegisterPage = () => {
               </Form.Item>
             </Form>
 
-            <p className="mb-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <p className="mb-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
               <ShieldCheck size={13} className="text-emerald-500" />
               Your account type is locked after sign-up for security
             </p>
 
-            <div className="rounded-xl bg-[#faf8f5] px-4 py-3 text-center text-sm text-slate-600">
+            <div className="rounded-xl bg-canvas px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-300">
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="font-semibold text-orange-600 hover:text-orange-700"
+                className="font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-400"
               >
                 Sign in
               </Link>

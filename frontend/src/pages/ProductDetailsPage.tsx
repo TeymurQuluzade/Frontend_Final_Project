@@ -72,25 +72,25 @@ const overviewHighlights = [
     icon: BadgeCheck,
     title: 'Verified quality',
     description: 'Backed by real customer reviews and ratings.',
-    tone: 'bg-orange-50 text-orange-600',
+    tone: 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400',
   },
   {
     icon: Package,
     title: 'Ready to ship',
     description: 'Stock is checked live so you never wait in vain.',
-    tone: 'bg-emerald-50 text-emerald-600',
+    tone: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400',
   },
   {
     icon: Truck,
     title: 'Fast dispatch',
     description: 'Orders are packed and handed to couriers within 24h.',
-    tone: 'bg-sky-50 text-sky-600',
+    tone: 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400',
   },
   {
     icon: ShieldCheck,
     title: 'Buyer protection',
     description: 'Secure payments and a simple 30-day return window.',
-    tone: 'bg-amber-50 text-amber-600',
+    tone: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400',
   },
 ]
 
@@ -123,11 +123,11 @@ interface ReviewFormValues {
 }
 
 const ratingMoods: Record<number, { label: string; className: string }> = {
-  1: { label: 'Poor', className: 'bg-rose-100 text-rose-700' },
-  2: { label: 'Fair', className: 'bg-orange-100 text-orange-700' },
-  3: { label: 'Good', className: 'bg-amber-100 text-amber-700' },
-  4: { label: 'Great', className: 'bg-lime-100 text-lime-700' },
-  5: { label: 'Outstanding!', className: 'bg-emerald-100 text-emerald-700' },
+  1: { label: 'Poor', className: 'bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300' },
+  2: { label: 'Fair', className: 'bg-orange-100 dark:bg-orange-950/50 text-orange-700 dark:text-orange-400' },
+  3: { label: 'Good', className: 'bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' },
+  4: { label: 'Great', className: 'bg-lime-100 dark:bg-lime-950/50 text-lime-700 dark:text-lime-300' },
+  5: { label: 'Outstanding!', className: 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400' },
 }
 
 const avatarGradients = [
@@ -195,7 +195,7 @@ const AnimatedRatingStars = ({ value }: { value: number }) => (
           }}
           className="relative inline-flex"
         >
-          <Star size={20} className="text-[#e7e2da]" fill="currentColor" />
+          <Star size={20} className="text-line" fill="currentColor" />
           <span
             className="absolute inset-y-0 left-0 overflow-hidden"
             style={{ width: `${fill * 100}%` }}
@@ -344,10 +344,10 @@ const ProductReviews = ({ product }: { product: Product }) => {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-[#1c1917]">
+        <h2 className="text-xl font-bold tracking-tight text-ink">
           Customer Reviews &amp; Ratings
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           {reviews.length} review{reviews.length === 1 ? '' : 's'}
         </p>
       </div>
@@ -357,23 +357,23 @@ const ProductReviews = ({ product }: { product: Product }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 overflow-hidden rounded-3xl border border-[#e7e2da] bg-gradient-to-br from-white via-[#faf8f5] to-orange-50/60 p-5 shadow-sm sm:p-7"
+          className="mt-6 overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-white via-canvas to-orange-50/60 p-5 shadow-sm dark:from-surface dark:to-orange-950/30 sm:p-7"
         >
           <div className="grid gap-6 sm:grid-cols-[220px_1fr]">
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/80 p-4 text-center shadow-sm ring-1 ring-[#f3efe8]">
-              <p className="text-5xl font-black tracking-tighter text-[#1c1917]">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/80 p-4 text-center shadow-sm ring-1 ring-line dark:bg-surface/80">
+              <p className="text-5xl font-black tracking-tighter text-ink">
                 {averageRating.toFixed(1)}
                 <span className="ml-1 text-lg font-semibold text-slate-400">
                   / 5
                 </span>
               </p>
               <AnimatedRatingStars value={averageRating} />
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Based on {reviews.length} review
                 {reviews.length === 1 ? '' : 's'}
               </p>
               {verifiedCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                   <BadgeCheck size={12} /> {verifiedCount} verified purchase
                   {verifiedCount === 1 ? '' : 's'}
                 </span>
@@ -383,10 +383,10 @@ const ProductReviews = ({ product }: { product: Product }) => {
             <div>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-[#1c1917]">
+                  <p className="text-sm font-bold text-ink">
                     Rating breakdown
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Tap a row to filter reviews
                   </p>
                 </div>
@@ -396,7 +396,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     ratingFilter === null
                       ? 'bg-[#1c1917] text-white shadow-sm'
-                      : 'bg-[#f3efe8] text-slate-600 ring-1 ring-[#e7e2da] hover:bg-[#f3efe8]'
+                      : 'bg-surface text-slate-600 dark:text-slate-300 ring-1 ring-line hover:bg-surface'
                   }`}
                 >
                   All Ratings
@@ -421,18 +421,18 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       aria-pressed={isActive}
                       className={`group flex w-full items-center gap-3 rounded-xl px-2.5 py-1.5 text-left transition ${
                         isActive
-                          ? 'bg-[#f3efe8] shadow-sm ring-1 ring-orange-200'
-                          : 'hover:bg-white/70'
+                          ? 'bg-surface shadow-sm ring-1 ring-orange-200 dark:ring-orange-900/60'
+                          : 'hover:bg-white/70 dark:hover:bg-slate-800/60'
                       }`}
                     >
                       <span
                         className={`w-12 shrink-0 text-xs font-bold ${
-                          isActive ? 'text-orange-700' : 'text-slate-600'
+                          isActive ? 'text-orange-700 dark:text-orange-400' : 'text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         {bucket.star} star
                       </span>
-                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#e7e2da]/80">
+                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-line/80">
                         <motion.span
                           initial={{ width: 0 }}
                           animate={{ width: `${percent}%` }}
@@ -448,7 +448,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                           }`}
                         />
                       </span>
-                      <span className="w-8 shrink-0 text-right text-xs font-semibold tabular-nums text-slate-500">
+                      <span className="w-8 shrink-0 text-right text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
                         {bucket.count}
                       </span>
                     </button>
@@ -466,7 +466,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden"
               >
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-orange-100 bg-orange-50/80 px-4 py-2.5 text-sm text-orange-800">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-orange-100 dark:border-orange-900/60 bg-orange-50/80 dark:bg-orange-950/40 px-4 py-2.5 text-sm text-orange-800 dark:text-orange-300">
                   <span className="font-medium">
                     Showing {filteredReviews.length} {ratingFilter}-star review
                     {filteredReviews.length === 1 ? '' : 's'}
@@ -474,7 +474,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                   <button
                     type="button"
                     onClick={() => setRatingFilter(null)}
-                    className="font-semibold text-orange-600 hover:text-orange-800"
+                    className="font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-300"
                   >
                     Clear filter
                   </button>
@@ -491,18 +491,18 @@ const ProductReviews = ({ product }: { product: Product }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 overflow-hidden rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm sm:p-6"
+          className="mt-6 overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-bold text-[#1c1917]">
+              <h3 className="text-base font-bold text-ink">
                 Share your experience
               </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 A star rating is enough — written reviews are optional.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold text-orange-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-orange-950/40 px-3 py-1 text-[11px] font-semibold text-orange-700 dark:text-orange-400">
               <Sparkles size={12} /> Instant publish
             </span>
           </div>
@@ -575,7 +575,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
           </Form>
         </motion.div>
       ) : (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-300 bg-[#faf8f5] p-4 text-sm text-slate-600">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-canvas p-4 text-sm text-slate-600 dark:text-slate-300">
           <span>
             {user
               ? 'Only customer accounts can rate products.'
@@ -584,7 +584,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
           {!user && (
             <Link
               to="/login"
-              className="font-semibold text-orange-600 hover:text-orange-700"
+              className="font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-400"
             >
               Log in to review
             </Link>
@@ -610,9 +610,9 @@ const ProductReviews = ({ product }: { product: Product }) => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-3xl border border-dashed border-slate-300 bg-[#f3efe8] p-8 text-center"
+            className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-surface p-8 text-center"
           >
-            <p className="text-sm font-medium text-slate-700">
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
               No {ratingFilter}-star reviews yet.
             </p>
             <Button className="mt-3" onClick={() => setRatingFilter(null)}>
@@ -646,7 +646,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
                     delay: Math.min(index * 0.05, 0.3),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative overflow-hidden rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-4 shadow-sm transition-shadow hover:shadow-lg sm:p-5"
+                  className="group relative overflow-hidden rounded-3xl border border-line bg-surface p-4 shadow-sm transition-shadow hover:shadow-lg sm:p-5"
                 >
                   <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -661,11 +661,11 @@ const ProductReviews = ({ product }: { product: Product }) => {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-semibold text-[#1c1917]">
+                        <p className="font-semibold text-ink">
                           {review.user.name}
                         </p>
                         {review.verifiedPurchase && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-100">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-100">
                             <BadgeCheck size={12} /> Verified Purchase
                           </span>
                         )}
@@ -716,11 +716,11 @@ const ProductReviews = ({ product }: { product: Product }) => {
                   </div>
 
                   {comment ? (
-                    <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600 dark:text-slate-300">
                       {comment}
                     </p>
                   ) : (
-                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f3efe8] px-3 py-1 text-[11px] font-medium text-slate-500">
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       <MessageSquare size={12} />
                       Rated without a written comment
                     </span>
@@ -735,8 +735,8 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       aria-pressed={hasVoted}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         hasVoted
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                          : 'border-[#e7e2da] bg-[#f3efe8] text-slate-600 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700'
+                          ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400'
+                          : 'border-line bg-surface text-slate-600 dark:text-slate-300 hover:border-orange-200 dark:hover:border-orange-900/60 hover:bg-orange-50 dark:hover:bg-orange-950/40 hover:text-orange-700 dark:hover:text-orange-400'
                       }`}
                     >
                       {isPendingHelpful ? (
@@ -753,15 +753,15 @@ const ProductReviews = ({ product }: { product: Product }) => {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: 0.08 }}
-                      className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 sm:p-4"
+                      className="mt-3 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 p-3 sm:p-4"
                     >
-                      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
                         Seller response
                         {review.repliedAt
                           ? ` • ${formatDate(review.repliedAt)}`
                           : ''}
                       </p>
-                      <p className="mt-1.5 whitespace-pre-line text-sm text-emerald-950">
+                      <p className="mt-1.5 whitespace-pre-line text-sm text-emerald-950 dark:text-emerald-100">
                         {review.ownerReply}
                       </p>
                     </motion.div>
@@ -786,8 +786,8 @@ const ProductReviews = ({ product }: { product: Product }) => {
       >
         {replyingReview && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-[#faf8f5] p-3 text-sm text-slate-600">
-              <span className="font-semibold text-[#1c1917]">
+            <div className="rounded-xl bg-canvas p-3 text-sm text-slate-600 dark:text-slate-300">
+              <span className="font-semibold text-ink">
                 {replyingReview.user.name}
               </span>{' '}
               wrote: {replyingReview.comment?.trim() || 'Star rating only'}
@@ -863,7 +863,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
     <div className="space-y-6">
       <Link
         to="/"
-        className="inline-flex min-h-11 items-center text-sm font-medium text-orange-600 hover:text-orange-700"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-400"
       >
         ← Back to Shop
       </Link>
@@ -900,17 +900,17 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-sm sm:p-8"
+          className="flex flex-col rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8"
         >
           <Tag color="geekblue" className="w-fit">
             {product.category}
           </Tag>
 
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#1c1917]">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink">
             {product.title}
           </h1>
 
-          <p className="mt-1 text-sm font-medium text-slate-500">
+          <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
             Sold by {product.owner?.name || 'ShopEase Official'}
           </p>
 
@@ -921,10 +921,10 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               value={product.averageRating || 0}
               style={{ fontSize: 16 }}
             />
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
               {(product.averageRating || 0).toFixed(1)}
             </span>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-slate-500 dark:text-slate-400">
               ({product.reviewCount || 0} review
               {product.reviewCount === 1 ? '' : 's'})
             </span>
@@ -934,12 +934,12 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
             ${product.price.toFixed(2)}
           </p>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600">
+          <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
             {product.description}
           </p>
 
           <div className="mt-6 flex items-center gap-3">
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
               Availability:
             </span>
             {inStock ? (
@@ -952,7 +952,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="text-sm font-medium text-slate-700">Quantity</span>
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Quantity</span>
             <motion.div whileTap={{ scale: 0.97 }}>
               <InputNumber
                 min={1}
@@ -970,7 +970,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-600"
+              className="rounded-full bg-orange-50 dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-600 dark:text-orange-400"
             >
               {quantity} × ${product.price.toFixed(2)}
             </motion.span>
@@ -1002,8 +1002,8 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 aria-pressed={isWishlisted}
                 className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors ${
                   isWishlisted
-                    ? 'border-rose-200 bg-rose-50 text-rose-600'
-                    : 'border-[#e7e2da] bg-[#f3efe8] text-slate-700 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600'
+                    ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400'
+                    : 'border-line bg-surface text-slate-700 dark:text-slate-200 hover:border-rose-200 dark:hover:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 dark:hover:text-rose-400'
                 }`}
               >
                 <motion.span
@@ -1026,19 +1026,19 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
           </div>
 
           {isShop && (
-            <p className="mt-2 text-xs font-medium text-amber-600">
+            <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
               Shop accounts cannot order
             </p>
           )}
 
-          <div className="mt-auto flex flex-wrap gap-2 pt-6 text-[11px] font-semibold text-slate-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-emerald-200 hover:text-emerald-700">
+          <div className="mt-auto flex flex-wrap gap-2 pt-6 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 transition-colors hover:border-emerald-200 dark:hover:border-emerald-900/60 hover:text-emerald-700 dark:hover:text-emerald-400">
               <Lock size={12} className="text-emerald-500" /> Secure checkout
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-orange-200 hover:text-orange-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 transition-colors hover:border-orange-200 dark:hover:border-orange-900/60 hover:text-orange-700 dark:hover:text-orange-400">
               <Truck size={12} className="text-orange-500" /> Tracked delivery
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-2.5 py-1 transition-colors hover:border-sky-200 hover:text-sky-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 transition-colors hover:border-sky-200 dark:hover:border-sky-900/60 hover:text-sky-700 dark:hover:text-sky-400">
               <RotateCcw size={12} className="text-sky-500" /> 30-day returns
             </span>
           </div>
@@ -1050,7 +1050,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm sm:p-6"
+        className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6"
       >
         <div
           role="tablist"
@@ -1071,7 +1071,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 className={`relative inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   isActive
                     ? 'text-white'
-                    : 'text-slate-600 hover:text-[#1c1917]'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-ink'
                 }`}
               >
                 {isActive && (
@@ -1102,10 +1102,10 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="text-lg font-bold text-[#1c1917]">
+                  <h2 className="text-lg font-bold text-ink">
                     About this product
                   </h2>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-600">
+                  <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-600 dark:text-slate-300">
                     {product.description}
                   </p>
                 </div>
@@ -1121,7 +1121,7 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: index * 0.05 }}
                         whileHover={{ y: -3 }}
-                        className="flex items-start gap-3 rounded-2xl border border-[#f3efe8] bg-[#faf8f5]/70 p-4"
+                        className="flex items-start gap-3 rounded-2xl border border-line bg-canvas/70 p-4"
                       >
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${highlight.tone}`}
@@ -1129,10 +1129,10 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                           <Icon size={18} />
                         </span>
                         <div>
-                          <p className="text-sm font-bold text-[#1c1917]">
+                          <p className="text-sm font-bold text-ink">
                             {highlight.title}
                           </p>
-                          <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
                             {highlight.description}
                           </p>
                         </div>
@@ -1163,16 +1163,16 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: index * 0.05 }}
                         whileHover={{ y: -3 }}
-                        className="flex items-start gap-3 rounded-2xl border border-[#f3efe8] bg-[#faf8f5]/70 p-4"
+                        className="flex items-start gap-3 rounded-2xl border border-line bg-canvas/70 p-4"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3efe8] text-orange-600 shadow-sm">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-orange-600 dark:text-orange-400 shadow-sm">
                           <Icon size={18} />
                         </span>
                         <div>
-                          <p className="text-sm font-bold text-[#1c1917]">
+                          <p className="text-sm font-bold text-ink">
                             {highlight.title}
                           </p>
-                          <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
                             {highlight.description}
                           </p>
                         </div>
@@ -1181,9 +1181,9 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                   })}
                 </div>
 
-                <div className="rounded-2xl border border-orange-100 bg-orange-50/70 p-4 text-sm text-orange-900">
+                <div className="rounded-2xl border border-orange-100 dark:border-orange-900/60 bg-orange-50/70 dark:bg-orange-950/40 p-4 text-sm text-orange-900 dark:text-orange-200">
                   <p className="font-semibold">Estimated delivery</p>
-                  <p className="mt-1 text-orange-700">
+                  <p className="mt-1 text-orange-700 dark:text-orange-400">
                     Most orders arrive within 2–4 business days. You will
                     receive a tracking link by email as soon as your parcel is
                     on its way.
@@ -1216,19 +1216,19 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
                 Curated from {product.category}
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#1c1917]">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">
                 You May Also Like
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Hand-picked pieces that pair well with this find.
               </p>
             </div>
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e7e2da] bg-[#f3efe8] px-4 text-sm font-semibold text-orange-600 transition-colors hover:border-orange-200 hover:bg-orange-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-orange-600 dark:text-orange-400 transition-colors hover:border-orange-200 dark:hover:border-orange-900/60 hover:bg-orange-50 dark:hover:bg-orange-950/40"
             >
               Browse all
             </Link>
@@ -1239,9 +1239,9 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
               <Link
                 key={item.id}
                 to={`/products/${item.id}`}
-                className="group overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl"
+                className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 dark:hover:border-orange-900/60 hover:shadow-xl"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#f3efe8]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -1254,14 +1254,14 @@ const ProductDetailsContent = ({ product }: ProductDetailsContentProps) => {
                   <p className="truncate text-[11px] font-semibold text-slate-400">
                     {item.category}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-[#1c1917] transition-colors group-hover:text-orange-600">
+                  <p className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-ink transition-colors group-hover:text-orange-600 dark:group-hover:text-orange-400">
                     {item.title}
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-base font-extrabold tabular-nums text-[#1c1917]">
+                    <span className="text-base font-extrabold tabular-nums text-ink">
                       ${item.price.toFixed(2)}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold tabular-nums text-amber-600">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold tabular-nums text-amber-600 dark:text-amber-400">
                       <Star
                         size={11}
                         className="fill-amber-400 text-amber-400"
@@ -1292,7 +1292,7 @@ const ProductDetailsPage = () => {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center rounded-2xl border border-[#e7e2da] bg-[#f3efe8] py-24">
+      <div className="flex justify-center rounded-2xl border border-line bg-surface py-24">
         <Spin size="large" />
       </div>
     )
@@ -1300,7 +1300,7 @@ const ProductDetailsPage = () => {
 
   if (isError || !product) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-[#f3efe8] py-16">
+      <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-surface py-16">
         <Empty description="Product not found">
           <Link to="/">
             <Button type="primary">Back to shop</Button>

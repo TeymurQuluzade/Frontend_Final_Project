@@ -37,15 +37,15 @@ const LoginPage = () => {
     <div className="mx-auto max-w-6xl py-6 sm:py-10">
       <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
         <div className="order-1 flex lg:order-2">
-          <div className="w-full rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-6 shadow-xl shadow-[#1c1917]/5 sm:p-8 lg:p-10">
+          <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-xl shadow-[#1c1917]/5 sm:p-8 lg:p-10">
             <div className="mb-7">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-lg shadow-orange-600/25">
                 <Store size={21} />
               </span>
-              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1c1917] sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                 Welcome back
               </h1>
-              <p className="mt-1.5 text-sm text-slate-500">
+              <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
                 Sign in to continue shopping with ShopEase.
               </p>
             </div>
@@ -99,16 +99,16 @@ const LoginPage = () => {
               </Form.Item>
             </Form>
 
-            <p className="mb-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <p className="mb-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
               <ShieldCheck size={13} className="text-emerald-500" />
               Secured with an encrypted, http-only session cookie
             </p>
 
-            <div className="rounded-xl bg-[#faf8f5] px-4 py-3 text-center text-sm text-slate-600">
+            <div className="rounded-xl bg-canvas px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-300">
               New to ShopEase?{' '}
               <Link
                 to="/register"
-                className="font-semibold text-orange-600 hover:text-orange-700"
+                className="font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-400"
               >
                 Create an account
               </Link>

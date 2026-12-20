@@ -593,8 +593,8 @@ const ProfilePage = () => {
   const accountTab = (
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-[#1c1917]">Account Info</h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <h2 className="text-lg font-semibold text-ink">Account Info</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Keep your personal details up to date. Your role can only be changed by
           an administrator.
         </p>
@@ -679,10 +679,10 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="text-lg font-semibold text-ink">
             {isShop ? 'Business Addresses' : 'Saved Addresses'}
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {isShop
               ? 'Manage the addresses associated with your business.'
               : 'Reuse your delivery addresses at checkout.'}
@@ -710,18 +710,18 @@ const ProfilePage = () => {
                 delay: Math.min(index * 0.06, 0.3),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col rounded-2xl border border-[#e7e2da] bg-[#f3efe8] p-4 transition-shadow hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400">
                     <MapPin size={17} />
                   </span>
                   <div>
-                    <p className="font-semibold text-[#1c1917]">
+                    <p className="font-semibold text-ink">
                       {address.label}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {address.fullName}
                     </p>
                   </div>
@@ -733,13 +733,13 @@ const ProfilePage = () => {
                 )}
               </div>
 
-              <div className="mt-3 space-y-0.5 text-sm text-slate-600">
+              <div className="mt-3 space-y-0.5 text-sm text-slate-600 dark:text-slate-300">
                 <p>{address.street}</p>
                 <p>
                   {address.city}, {address.postalCode}
                 </p>
                 <p>{address.country}</p>
-                <p className="text-xs text-slate-500">{address.phone}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{address.phone}</p>
               </div>
 
               <div className="mt-auto flex flex-wrap items-center gap-1 pt-4">
@@ -789,8 +789,8 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-[#1c1917]">Saved Cards</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="text-lg font-semibold text-ink">Saved Cards</h2>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             We only ever store masked card numbers — never your full card number
             or CVV.
           </p>
@@ -871,10 +871,10 @@ const ProfilePage = () => {
     <div className="space-y-6">
       <Card variant="outlined" className="shadow-sm">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="text-lg font-semibold text-ink">
             Change Password
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Use at least 8 characters with a letter and a number. You will stay
             signed in after changing it.
           </p>
@@ -970,12 +970,12 @@ const ProfilePage = () => {
       {!isAdmin && (
         <Card
           variant="outlined"
-          className="border-red-200 shadow-sm"
+          className="border-red-200 dark:border-red-900/60 shadow-sm"
           styles={{ body: { padding: 24 } }}
         >
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-red-600">Delete Account</h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="text-lg font-semibold text-red-600 dark:text-red-400">Delete Account</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               This permanently deletes your account, saved details, and order
               history. This action cannot be undone.
             </p>
@@ -1030,15 +1030,15 @@ const ProfilePage = () => {
     <Card variant="outlined" className="shadow-sm">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="text-lg font-semibold text-ink">
             Saved Wishlist
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Keep an eye on pieces you love, then move them to your cart when the
             moment is right.
           </p>
         </div>
-        <span className="inline-flex w-fit items-center gap-2 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold tabular-nums text-rose-600">
+        <span className="inline-flex w-fit items-center gap-2 rounded-full bg-rose-50 dark:bg-rose-950/40 px-3 py-1.5 text-xs font-bold tabular-nums text-rose-600 dark:text-rose-400">
           <Heart size={13} className="fill-rose-500 text-rose-500" />
           {wishlistProducts.length} saved
         </span>
@@ -1063,11 +1063,11 @@ const ProfilePage = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="group overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#f3efe8] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-rose-200 dark:hover:border-rose-900/60 hover:shadow-xl"
             >
               <Link
                 to={`/products/${product.id}`}
-                className="relative block aspect-[4/3] overflow-hidden bg-[#f3efe8]"
+                className="relative block aspect-[4/3] overflow-hidden bg-surface"
               >
                 <img
                   src={product.image}
@@ -1083,19 +1083,19 @@ const ProfilePage = () => {
               <div className="p-4">
                 <Link
                   to={`/products/${product.id}`}
-                  className="line-clamp-2 text-sm font-bold leading-snug text-[#1c1917] transition-colors hover:text-orange-600"
+                  className="line-clamp-2 text-sm font-bold leading-snug text-ink transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                 >
                   {product.title}
                 </Link>
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="text-lg font-extrabold tabular-nums text-[#1c1917]">
+                  <span className="text-lg font-extrabold tabular-nums text-ink">
                     ${product.price.toFixed(2)}
                   </span>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                       product.stock > 0
-                        ? 'bg-emerald-50 text-emerald-600'
-                        : 'bg-red-50 text-red-600'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400'
                     }`}
                   >
                     {product.stock > 0 ? 'In stock' : 'Out of stock'}
@@ -1361,7 +1361,7 @@ const ProfilePage = () => {
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
               Role
             </p>
-            <p className="mt-1 font-semibold text-[#1c1917]">
+            <p className="mt-1 font-semibold text-ink">
               {roleLabels[user.role]}
             </p>
           </div>
@@ -1369,7 +1369,7 @@ const ProfilePage = () => {
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
               Phone
             </p>
-            <p className="mt-1 font-semibold text-[#1c1917]">
+            <p className="mt-1 font-semibold text-ink">
               {user.phone || 'Not provided'}
             </p>
           </div>
@@ -1377,7 +1377,7 @@ const ProfilePage = () => {
             <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
               {user.role === 'shop' ? 'Store Description' : 'Bio'}
             </p>
-            <p className="mt-1 line-clamp-2 font-medium text-slate-600">
+            <p className="mt-1 line-clamp-2 font-medium text-slate-600 dark:text-slate-300">
               {user.bio || 'Not provided'}
             </p>
           </div>
@@ -1549,9 +1549,9 @@ const ProfilePage = () => {
           )}
 
           {editingCard && (
-            <div className="mb-4 rounded-xl bg-[#faf8f5] p-3 text-sm text-slate-600">
+            <div className="mb-4 rounded-xl bg-canvas p-3 text-sm text-slate-600 dark:text-slate-300">
               Card ending in{' '}
-              <span className="font-semibold text-[#1c1917]">
+              <span className="font-semibold text-ink">
                 {editingCard.last4}
               </span>{' '}
               — the card number cannot be changed. Remove and re-add a card to

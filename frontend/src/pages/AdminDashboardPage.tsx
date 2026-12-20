@@ -373,14 +373,14 @@ const AdminDashboardPage = () => {
       key: 'title',
       render: (_, product) => (
         <div className="flex items-center gap-3">
-          <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#f3efe8]">
+          <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface">
             <img
               src={product.image}
               alt={product.title}
               className="h-full w-full object-cover"
             />
           </span>
-          <span className="font-medium text-[#1c1917]">{product.title}</span>
+          <span className="font-medium text-ink">{product.title}</span>
         </div>
       ),
     },
@@ -446,7 +446,7 @@ const AdminDashboardPage = () => {
       key: 'id',
       width: 100,
       render: (id: number) => (
-        <span className="font-semibold text-[#1c1917]">#{id}</span>
+        <span className="font-semibold text-ink">#{id}</span>
       ),
     },
     {
@@ -454,10 +454,10 @@ const AdminDashboardPage = () => {
       key: 'customer',
       render: (_, order) => (
         <div className="min-w-0">
-          <p className="font-medium text-[#1c1917]">
+          <p className="font-medium text-ink">
             {order.user?.name ?? 'Unknown customer'}
           </p>
-          <p className="text-xs text-slate-500">{order.user?.email ?? '—'}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{order.user?.email ?? '—'}</p>
         </div>
       ),
     },
@@ -481,7 +481,7 @@ const AdminDashboardPage = () => {
       dataIndex: 'totalAmount',
       key: 'totalAmount',
       render: (totalAmount: number) => (
-        <span className="font-semibold text-[#1c1917]">
+        <span className="font-semibold text-ink">
           {formatCurrency(totalAmount)}
         </span>
       ),
@@ -526,7 +526,7 @@ const AdminDashboardPage = () => {
       key: 'id',
       width: 90,
       render: (id: number) => (
-        <span className="font-semibold text-[#1c1917]">#{id}</span>
+        <span className="font-semibold text-ink">#{id}</span>
       ),
     },
     {
@@ -534,7 +534,7 @@ const AdminDashboardPage = () => {
       dataIndex: 'name',
       key: 'name',
       render: (name: string) => (
-        <span className="font-medium text-[#1c1917]">{name}</span>
+        <span className="font-medium text-ink">{name}</span>
       ),
     },
     {
@@ -607,7 +607,7 @@ const AdminDashboardPage = () => {
       dataIndex: 'name',
       key: 'name',
       render: (name: string) => (
-        <span className="font-medium text-[#1c1917]">{name}</span>
+        <span className="font-medium text-ink">{name}</span>
       ),
     },
     {
@@ -660,8 +660,8 @@ const AdminDashboardPage = () => {
       key: 'from',
       render: (_, contactMessage) => (
         <div className="min-w-0">
-          <p className="font-medium text-[#1c1917]">{contactMessage.name}</p>
-          <p className="text-xs text-slate-500">{contactMessage.email}</p>
+          <p className="font-medium text-ink">{contactMessage.name}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{contactMessage.email}</p>
         </div>
       ),
     },
@@ -670,7 +670,7 @@ const AdminDashboardPage = () => {
       dataIndex: 'subject',
       key: 'subject',
       render: (subject: string) => (
-        <span className="font-medium text-[#1c1917]">{subject}</span>
+        <span className="font-medium text-ink">{subject}</span>
       ),
     },
     {
@@ -683,13 +683,13 @@ const AdminDashboardPage = () => {
             {contactMessage.message}
           </p>
           {contactMessage.adminReply && (
-            <p className="rounded-lg bg-emerald-50 px-2 py-1 text-xs text-emerald-700">
+            <p className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2 py-1 text-xs text-emerald-700 dark:text-emerald-400">
               <span className="font-semibold">Admin reply:</span>{' '}
               <span className="line-clamp-2">{contactMessage.adminReply}</span>
             </p>
           )}
           {(contactMessage.replies?.length ?? 0) > 0 && (
-            <p className="text-xs font-medium text-orange-600">
+            <p className="text-xs font-medium text-orange-600 dark:text-orange-400">
               {contactMessage.replies?.length} message
               {contactMessage.replies?.length === 1 ? '' : 's'} in chat
             </p>
@@ -759,10 +759,10 @@ const AdminDashboardPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-[#1c1917]">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Admin dashboard
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Manage your store, orders, users, and support messages from one place.
         </p>
       </div>
@@ -774,27 +774,27 @@ const AdminDashboardPage = () => {
           prefix="$"
           decimalPlaces={2}
           icon={DollarSign}
-          iconClassName="bg-emerald-50 text-emerald-600"
+          iconClassName="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400"
         />
         <KpiCard
           label="Total orders"
           value={orders.length}
           icon={ShoppingCart}
-          iconClassName="bg-orange-50 text-orange-600"
+          iconClassName="bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400"
           delay={0.07}
         />
         <KpiCard
           label="Total products"
           value={products.length}
           icon={Package}
-          iconClassName="bg-amber-50 text-amber-600"
+          iconClassName="bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400"
           delay={0.14}
         />
         <KpiCard
           label="Total users"
           value={users.length}
           icon={Users}
-          iconClassName="bg-sky-50 text-sky-600"
+          iconClassName="bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400"
           delay={0.21}
         />
       </div>
@@ -809,10 +809,10 @@ const AdminDashboardPage = () => {
               <Card variant="outlined" className="shadow-sm">
                 <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-lg font-semibold text-[#1c1917]">
+                    <h2 className="text-lg font-semibold text-ink">
                       Products
                     </h2>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                       Create, edit, and remove products from the catalog.
                     </p>
                   </div>
@@ -852,10 +852,10 @@ const AdminDashboardPage = () => {
             children: (
               <Card variant="outlined" className="shadow-sm">
                 <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-[#1c1917]">
+                  <h2 className="text-lg font-semibold text-ink">
                     Orders
                   </h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     Review every order and update its delivery status.
                   </p>
                 </div>
@@ -887,10 +887,10 @@ const AdminDashboardPage = () => {
             children: (
               <Card variant="outlined" className="shadow-sm">
                 <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-[#1c1917]">
+                  <h2 className="text-lg font-semibold text-ink">
                     Users
                   </h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     Manage user accounts and promote admins.
                   </p>
                 </div>
@@ -922,10 +922,10 @@ const AdminDashboardPage = () => {
             children: (
               <Card variant="outlined" className="shadow-sm">
                 <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-[#1c1917]">
+                  <h2 className="text-lg font-semibold text-ink">
                     Categories
                   </h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     Create and remove the categories used by products across the
                     storefront.
                   </p>
@@ -981,10 +981,10 @@ const AdminDashboardPage = () => {
             children: (
               <Card variant="outlined" className="shadow-sm">
                 <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-[#1c1917]">
+                  <h2 className="text-lg font-semibold text-ink">
                     Live Support Chats
                   </h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     Open a chat to reply in real time. Unread badges clear when
                     you open a conversation.
                   </p>
@@ -1133,11 +1133,11 @@ const AdminDashboardPage = () => {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-full flex-col gap-4"
           >
-            <div className="rounded-xl border border-[#e7e2da] bg-[#faf8f5] p-3">
-              <p className="text-sm font-semibold text-[#1c1917]">
+            <div className="rounded-xl border border-line bg-canvas p-3">
+              <p className="text-sm font-semibold text-ink">
                 {activeChat.subject}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 {activeChat.name} · {activeChat.email}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -1154,13 +1154,13 @@ const AdminDashboardPage = () => {
             </div>
 
             <div
-              className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[#f3efe8] bg-[#faf8f5] p-3 sm:p-4"
+              className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-line bg-canvas p-3 sm:p-4"
               style={{ maxHeight: '52vh' }}
             >
               <ChatBubbles contactMessage={activeChat} />
             </div>
 
-            <div className="space-y-3.5 border-t border-[#f3efe8] pt-4">
+            <div className="space-y-3.5 border-t border-line pt-4">
               <Input.TextArea
                 autoSize={{ minRows: 2, maxRows: 5 }}
                 value={chatDraft}

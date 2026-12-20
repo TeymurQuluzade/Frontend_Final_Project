@@ -84,9 +84,9 @@ const ProductImageZoom = ({
           setOrigin('50% 50%')
         }}
         onMouseMove={handleMouseMove}
-        className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-[#e7e2da]/80 bg-[#f3efe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+        className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-line/80 bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f3efe8]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
           <img
             src={src}
             alt={alt}

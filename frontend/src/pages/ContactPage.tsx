@@ -124,8 +124,8 @@ const FaqItem = ({ faq, index }: { faq: Faq; index: number }) => {
       }}
       className={`overflow-hidden rounded-2xl border transition-colors ${
         isOpen
-          ? 'border-orange-200 bg-orange-50/50'
-          : 'border-[#e7e2da] bg-[#f3efe8]'
+          ? 'border-orange-200 dark:border-orange-900/60 bg-orange-50/50 dark:bg-orange-950/40'
+          : 'border-line bg-surface'
       }`}
     >
       <button
@@ -134,14 +134,14 @@ const FaqItem = ({ faq, index }: { faq: Faq; index: number }) => {
         aria-expanded={isOpen}
         className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-5"
       >
-        <span className="text-sm font-semibold text-[#1c1917]">
+        <span className="text-sm font-semibold text-ink">
           {faq.question}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.25 }}
           className={`shrink-0 rounded-full p-1 ${
-            isOpen ? 'bg-orange-600 text-white' : 'bg-[#f3efe8] text-slate-500'
+            isOpen ? 'bg-orange-600 text-white' : 'bg-surface text-slate-500 dark:text-slate-400'
           }`}
         >
           <ChevronDown size={16} />
@@ -158,7 +158,7 @@ const FaqItem = ({ faq, index }: { faq: Faq; index: number }) => {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="px-4 pb-4 text-sm leading-6 text-slate-600 sm:px-5">
+            <p className="px-4 pb-4 text-sm leading-6 text-slate-600 dark:text-slate-300 sm:px-5">
               {faq.answer}
             </p>
           </motion.div>
@@ -205,14 +205,14 @@ const SupportChatThread = ({ contactMessage }: SupportChatThreadProps) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-2xl border border-[#e7e2da] p-4 transition-shadow hover:shadow-md sm:p-5"
+      className="rounded-2xl border border-line p-4 transition-shadow hover:shadow-md sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="font-semibold text-[#1c1917]">
+          <p className="font-semibold text-ink">
             {contactMessage.subject}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             From {contactMessage.name} ({contactMessage.email}) • Sent{' '}
             {formatDateTime(contactMessage.createdAt)}
           </p>
@@ -225,7 +225,7 @@ const SupportChatThread = ({ contactMessage }: SupportChatThreadProps) => {
         </Tag>
       </div>
 
-      <div className="mt-4 rounded-2xl bg-[#faf8f5] p-3 sm:p-4">
+      <div className="mt-4 rounded-2xl bg-canvas p-3 sm:p-4">
         <ChatBubbles contactMessage={contactMessage} />
       </div>
 
@@ -322,10 +322,10 @@ const ContactPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-[#1c1917]">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Contact us
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Have a question about an order or a product? We are here to help.
         </p>
       </div>
@@ -338,10 +338,10 @@ const ContactPage = () => {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <Card variant="outlined" className="h-full shadow-sm">
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="text-lg font-semibold text-ink">
             ShopEase customer support
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Reach out to our team using the details below, or send us a message
             and we will get back to you as soon as possible.
           </p>
@@ -352,14 +352,14 @@ const ContactPage = () => {
 
               return (
                 <li key={detail.label} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400">
                     <Icon size={18} />
                   </span>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       {detail.label}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-[#1c1917]">
+                    <p className="mt-0.5 text-sm font-medium text-ink">
                       {detail.value}
                     </p>
                   </div>
@@ -381,10 +381,10 @@ const ContactPage = () => {
           }}
         >
           <Card variant="outlined" className="h-full shadow-sm">
-          <h2 className="text-lg font-semibold text-[#1c1917]">
+          <h2 className="text-lg font-semibold text-ink">
             Send us a message
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Fill in the form below and our support team will respond shortly.
           </p>
 
@@ -465,17 +465,17 @@ const ContactPage = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-3xl border border-[#e7e2da] bg-[#f3efe8] p-5 shadow-sm sm:p-6"
+        className="rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6"
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400">
             <HelpCircle size={20} />
           </span>
           <div>
-            <h2 className="text-lg font-semibold text-[#1c1917]">
+            <h2 className="text-lg font-semibold text-ink">
               Frequently asked questions
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Quick answers about shipping, returns, payments, and tracking.
             </p>
           </div>
@@ -498,17 +498,17 @@ const ContactPage = () => {
           <Card variant="outlined" className="shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-[#1c1917]">
+              <h2 className="text-lg font-semibold text-ink">
                 My Support Chats
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Continue the conversation with our support team. Replies stay
                 here until an admin closes the chat.
               </p>
             </div>
             <div className="flex items-center gap-3">
               {!isMyMessagesLoading && (
-                <span className="text-sm text-slate-500">
+                <span className="text-sm text-slate-500 dark:text-slate-400">
                   {myMessages.length} chat
                   {myMessages.length === 1 ? '' : 's'}
                 </span>
