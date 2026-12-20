@@ -773,7 +773,7 @@ const HomePage = () => {
             </button>
           </div>
 
-          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {categoryTiles.map((tile) => (
               <motion.button
                 key={tile.id}
@@ -783,7 +783,7 @@ const HomePage = () => {
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 26 }}
                 aria-label={`Shop ${tile.name}, ${tile.count} item${tile.count === 1 ? '' : 's'}`}
-                className="group relative aspect-[4/5] w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e7e2da] bg-[#1c1917] text-left shadow-sm transition-shadow duration-300 hover:shadow-xl sm:w-auto"
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#e7e2da] bg-[#1c1917] text-left shadow-sm transition-shadow duration-300 hover:shadow-xl sm:aspect-[4/5] sm:rounded-2xl"
               >
                 {tile.cover && (
                   <img
@@ -801,17 +801,17 @@ const HomePage = () => {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/90 via-[#1c1917]/30 to-[#1c1917]/5"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/95 via-[#1c1917]/45 to-[#1c1917]/5"
                 />
-                <span className="relative flex h-full flex-col justify-between p-3.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center self-end rounded-full border border-white/25 bg-white/10 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                <span className="relative flex h-full flex-col justify-between p-2.5 sm:p-4">
+                  <span className="hidden h-8 w-8 items-center justify-center self-end rounded-full border border-white/25 bg-white/10 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex">
                     <ArrowUpRight size={15} />
                   </span>
-                  <span>
-                    <span className="block text-sm font-bold leading-tight text-white">
+                  <span className="min-w-0">
+                    <span className="block break-words text-xs font-bold leading-tight text-white sm:text-sm">
                       {tile.name}
                     </span>
-                    <span className="mt-0.5 block text-[11px] font-medium tabular-nums text-white/75">
+                    <span className="mt-0.5 block text-[11px] font-medium tabular-nums text-white/75 sm:text-xs">
                       {tile.count} item{tile.count === 1 ? '' : 's'}
                     </span>
                   </span>
