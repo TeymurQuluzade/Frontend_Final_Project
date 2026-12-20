@@ -535,7 +535,7 @@ const HomePage = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/70 via-[#1c1917]/10 to-transparent" />
                     <Tag
                       color="geekblue"
-                      className="absolute left-3 top-3 m-0 border-0 !bg-orange-500/90 !font-semibold"
+                      className="!absolute left-3 top-3 m-0 border-0 !bg-orange-500/90 !font-semibold"
                     >
                       {featuredProduct.category}
                     </Tag>
@@ -1139,7 +1139,7 @@ const HomePage = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6"
               >
                 {products.map((product, index) => (
                   <motion.article
@@ -1153,7 +1153,7 @@ const HomePage = () => {
                       delay: Math.min(index * 0.05, 0.35),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#e7e2da]/70 bg-[#f3efe8] shadow-[0_10px_30px_-20px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 hover:shadow-[0_34px_70px_-30px_rgba(194,65,12,0.5)]"
+                    className="group relative flex flex-col overflow-hidden rounded-xl border border-[#e7e2da]/70 bg-[#f3efe8] shadow-[0_10px_30px_-20px_rgba(28,25,23,0.3)] transition-[box-shadow,border-color] duration-300 hover:border-orange-200/80 hover:shadow-[0_34px_70px_-30px_rgba(194,65,12,0.5)] sm:rounded-2xl"
                   >
                     <span
                       aria-hidden="true"
@@ -1175,7 +1175,7 @@ const HomePage = () => {
 
                       <Tag
                         color="geekblue"
-                        className="absolute left-3 top-3 m-0 border-0 !bg-orange-600/90 !font-semibold !text-white backdrop-blur"
+                        className="!absolute left-2 top-2 m-0 max-w-[calc(100%-3.5rem)] overflow-hidden whitespace-nowrap border-0 !bg-orange-600/90 !text-[10px] !font-semibold !text-white backdrop-blur sm:left-3 sm:top-3 sm:!text-xs"
                       >
                         {product.category}
                       </Tag>
@@ -1192,7 +1192,7 @@ const HomePage = () => {
                               : `Save ${product.title} to wishlist`
                           }
                           aria-pressed={wishlistIds.includes(product.id)}
-                          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8]"
+                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8] sm:right-3 sm:top-3 sm:h-11 sm:w-11"
                         >
                           <motion.span
                             key={
@@ -1226,7 +1226,7 @@ const HomePage = () => {
                         whileTap={{ scale: 0.9 }}
                         whileHover={{ scale: 1.08 }}
                         onClick={() => openQuickView(product)}
-                        className="absolute right-3 top-[4.75rem] flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-orange-600 hover:text-white sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
+                        className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-100 shadow-lg backdrop-blur transition-all duration-300 hover:bg-orange-600 hover:text-white sm:bottom-auto sm:right-3 sm:top-[4.75rem] sm:h-11 sm:w-11 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
                         aria-label={`Quick view ${product.title}`}
                       >
                         <Eye size={16} />
@@ -1254,12 +1254,12 @@ const HomePage = () => {
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-[11px] font-semibold text-slate-400">
+                    <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                        <p className="truncate text-[11px] font-semibold text-slate-400 sm:text-xs">
                           Sold by {product.owner?.name || 'ShopEase Official'}
                         </p>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-600">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-[11px] font-bold text-amber-600 sm:px-2 sm:text-xs">
                           <Star size={11} className="fill-amber-400 text-amber-400" />
                           {(product.averageRating || 0).toFixed(1)}
                         </span>
@@ -1267,12 +1267,12 @@ const HomePage = () => {
 
                       <Link
                         to={`/products/${product.id}`}
-                        className="mt-2 line-clamp-2 text-[15px] font-bold leading-snug text-[#1c1917] transition-colors hover:text-orange-600"
+                        className="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-[#1c1917] transition-colors hover:text-orange-600 sm:mt-2 sm:text-sm"
                       >
                         {product.title}
                       </Link>
 
-                      <div className="mt-1.5 flex items-center gap-1.5">
+                      <div className="mt-1 hidden items-center gap-1.5 sm:flex">
                         <Rate
                           allowHalf
                           disabled
@@ -1284,25 +1284,34 @@ const HomePage = () => {
                         </span>
                       </div>
 
-                      <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">
+                      <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-slate-500 sm:mt-2 sm:line-clamp-2 sm:text-xs sm:leading-5">
                         {product.description}
                       </p>
 
-                      <div className="mt-auto pt-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-gradient text-xl font-extrabold tabular-nums">
+                      <div className="mt-auto pt-2.5 sm:pt-4">
+                        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                          <span className="text-gradient text-sm font-bold tabular-nums sm:text-base">
                             ${product.price.toFixed(2)}
                           </span>
                           {product.stock === 0 ? (
-                            <Tag color="red" className="m-0">
+                            <Tag
+                              color="red"
+                              className="m-0 !px-1.5 !text-[10px] sm:!px-2 sm:!text-xs"
+                            >
                               Out of Stock
                             </Tag>
                           ) : product.stock <= 3 ? (
-                            <Tag color="orange" className="m-0">
+                            <Tag
+                              color="orange"
+                              className="m-0 !px-1.5 !text-[10px] sm:!px-2 sm:!text-xs"
+                            >
                               Low Stock
                             </Tag>
                           ) : (
-                            <Tag color="green" className="m-0">
+                            <Tag
+                              color="green"
+                              className="m-0 !px-1.5 !text-[10px] sm:!px-2 sm:!text-xs"
+                            >
                               In Stock
                             </Tag>
                           )}
@@ -1310,7 +1319,7 @@ const HomePage = () => {
 
                         <motion.div
                           whileTap={{ scale: 0.97 }}
-                          className="mt-3"
+                          className="mt-2.5 sm:mt-3"
                         >
                           <Button
                             type="primary"
@@ -1318,7 +1327,7 @@ const HomePage = () => {
                             icon={<ShoppingCart size={16} />}
                             disabled={isShop || product.stock <= 0}
                             onClick={() => handleAddToCart(product)}
-                            className="!h-11 !rounded-xl !font-semibold !shadow-lg !shadow-orange-500/25"
+                            className="!h-10 !rounded-lg !px-2 !text-xs !font-semibold !shadow-lg !shadow-orange-500/25 sm:!h-11 sm:!rounded-xl sm:!px-4 sm:!text-sm"
                           >
                             Add to cart
                           </Button>
@@ -1375,7 +1384,7 @@ const HomePage = () => {
                       </Link>
                       <Tag
                         color="geekblue"
-                        className="absolute left-3 top-3 m-0 border-0 !bg-orange-600/90 !font-semibold !text-white backdrop-blur"
+                        className="!absolute left-2 top-2 m-0 max-w-[calc(100%-3.5rem)] overflow-hidden whitespace-nowrap border-0 !bg-orange-600/90 !text-[10px] !font-semibold !text-white backdrop-blur sm:left-3 sm:top-3 sm:!text-xs"
                       >
                         {product.category}
                       </Tag>
@@ -1392,7 +1401,7 @@ const HomePage = () => {
                               : `Save ${product.title} to wishlist`
                           }
                           aria-pressed={wishlistIds.includes(product.id)}
-                          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8]"
+                          className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-slate-600 shadow-lg backdrop-blur transition-colors hover:bg-[#f3efe8] sm:right-3 sm:top-3 sm:h-11 sm:w-11"
                         >
                           <motion.span
                             key={
